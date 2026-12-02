@@ -1,0 +1,167 @@
+---
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import ScrollReveal from '../components/ui/ScrollReveal.astro';
+import '../styles/global.css';
+
+const title = 'From delivery centre to innovation centre | Sunith Kumar';
+const description =
+  'A one-page checklist for site leaders and HQ sponsors moving a GCC from delivery centre to innovation centre.';
+const canonical = Astro.url.href;
+const ogImage = '/og-default.jpg';
+const ogImageAlt = 'Sunith Kumar Kokku, engineering leadership and AI delivery';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Sunith Kumar Kokku" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Favicon (match site) -->
+    <link rel="icon" href="/favicon.ico?v=20260224" sizes="any" />
+    <link rel="shortcut icon" href="/favicon.ico?v=20260224" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20260224" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20260224" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20260224" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <!-- Font preload (match site) -->
+    <link rel="preload" href="/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Open Graph (match site) -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(ogImage, Astro.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:url" content={canonical} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.url).href} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <!-- Prevent indexing of images by AI crawlers (match site) -->
+    <meta name="robots" content="noai, noimageai" />
+  </head>
+  <body>
+    <Header />
+    <main class="has-header">
+      <article class="essay">
+        <div class="essay-body prose">
+          <h1 class="reveal">From delivery centre to innovation centre</h1>
+
+          <p class="reveal">A one-page checklist for site leaders and HQ sponsors.</p>
+
+          <p class="reveal">
+            A centre can deliver well and still be scored as if its job were supplying people. This is a check for
+            the move from a global delivery centre to a global innovation centre that owns delivery end to end and
+            builds products. Use it on one capability at a time.
+          </p>
+
+          <h2 class="reveal">The value case</h2>
+          <ul class="checklist reveal">
+            <li>We have written down the job of this centre: own delivery end to end, and do product development. An employee shop is the model we are growing out of.</li>
+            <li>For the capability being transferred, we agreed the outcome measure with HQ from numbers HQ already reports, and recorded the baseline before ownership moved.</li>
+            <li>The scorecard for that product still has the activity numbers, and next to them a delivery measure such as lead time or change-fail rate, one product outcome such as adoption, and whether the India team can approve the release.</li>
+            <li>The scorecard matches the mandate. If the mandate says ownership and the scorecard counts cost per head, we changed the scorecard first.</li>
+          </ul>
+
+          <h2 class="reveal">The leadership bench</h2>
+          <ul class="checklist reveal">
+            <li>For each product the centre is meant to own, we have named the product and leadership roles it needs in India, with a target quarter and a person in India being developed for each role.</li>
+            <li>We can show the bench for the head role and for each product leadership role, including how long each candidate has been at N-1 or N-2.</li>
+            <li>Existing leaders have a written path to growth. They can see the next role and what it takes to get there.</li>
+            <li>Internal candidates get a stretch that tests the next job, with expectations agreed up front, before we look outside.</li>
+          </ul>
+
+          <h2 class="reveal">Owners for each category of decision</h2>
+          <ul class="checklist reveal">
+            <li>We have named the capability, and stated whether the centre owns the product end to end or a module of it.</li>
+            <li>For a product the centre already builds most of, the roadmap sign-off and production support moved to India on the same date.</li>
+            <li>Who answers after go-live is recorded, including on-call and post-release numbers.</li>
+            <li>Each category of decision has a named owner. Where the GCC has ownership, it makes the decisions. HQ does the same for the categories it owns.</li>
+            <li>Release approval has a named owner in India, a short list of cases that still go to HQ, and a date to revisit it.</li>
+            <li>Architecture changes on products India already runs, within the approved budget, are written in a log and reviewed quarterly with the HQ CTO.</li>
+            <li>Vendor and spend decisions have a risk or value threshold, with data-residency cases called out.</li>
+            <li>Each delegated decision is tied to the service and its on-call owner.</li>
+            <li>We keep a waiting-on-HQ list with the date raised and the HQ owner, reviewed in the same quarterly review as hiring.</li>
+            <li>Every quarter we count how many of the last ten decisions on an owned process the India lead made without escalating.</li>
+            <li>If the site is labelled a hub, we have listed the global decisions that label is supposed to cover, and marked which ones the India team can take without an HQ sign-off.</li>
+            <li>Every sponsor update includes open issues we are not yet sure about, and our last ask and what changed because of it. We keep a standing live slot with the sponsor, held even when there is no news.</li>
+          </ul>
+
+          <h2 class="reveal">AI maps to business value</h2>
+          <ul class="checklist reveal">
+            <li>Every AI solution is mapped to business value and ROI before it goes further. A solution which does not give us ROI is a fancy pilot.</li>
+            <li>No pilot moves to production until we can name an owner, at the site or at HQ, for production data access, model-risk sign-off, the run-cost budget after launch, and who is paged when the system drifts or fails, and a 90-day metric that decides scale or stop.</li>
+          </ul>
+
+          <h2 class="reveal">A clear north star</h2>
+          <ul class="checklist reveal">
+            <li>The north star is written down, and HQ has agreed to it: a centre that owns delivery end to end and builds products, with leaders grown from inside it.</li>
+            <li>When a cost review or a change at HQ arrives, we measure the quarter against that north star.</li>
+          </ul>
+
+          <p class="reveal">
+            The longer argument is in
+            <a href="https://sunithkumar.is-a.dev/thinking/what-running-a-gcc-takes/">What running a GCC takes</a>.
+            If you are working through this transition, I'm open to consulting conversations.
+          </p>
+        </div>
+      </article>
+      <ScrollReveal />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  main.has-header {
+    padding-top: 4rem; /* Clear fixed header */
+  }
+
+  .essay {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 0 var(--content-padding);
+  }
+
+  .essay-body {
+    max-width: var(--measure);
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0;
+    margin: var(--space-md) 0 var(--space-lg);
+  }
+  .checklist li {
+    position: relative;
+    margin: 0.4rem 0 0.6rem;
+    padding-left: 1.8rem;
+    color: var(--color-text-secondary);
+    line-height: 1.85;
+  }
+  .checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.35rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: 0.15rem;
+    background: transparent;
+  }
+</style>
+
