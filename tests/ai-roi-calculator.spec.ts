@@ -13,10 +13,39 @@ function ensureDirs() {
 
 async function saveShot(page: import('@playwright/test').Page, name: string) {
   ensureDirs();
+  // Viewport shot at scroll top keeps the fixed site header at the top
+  // (fullPage stitches stamp sticky headers mid-page).
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(80);
   const file = `${name}.png`;
-  const buf = await page.screenshot({ fullPage: true });
+  const buf = await page.screenshot({ fullPage: false });
   fs.writeFileSync(path.join(screenshotsDir, file), buf);
   fs.writeFileSync(path.join(agentArtifactsDir, file), buf);
+}
+
+async function assertScrolledToTop(page: import('@playwright/test').Page) {
+  const y = await page.evaluate(() => window.scrollY || window.pageYOffset || 0);
+  expect(y, 'step transition should reset scroll to top').toBe(0);
+}
+
+async function assertHeaderDoesNotOverlap(
+  page: import('@playwright/test').Page,
+  selector: string
+) {
+  const overlap = await page.evaluate((sel) => {
+    const header = document.querySelector('.header') as HTMLElement | null;
+    const el = document.querySelector(sel) as HTMLElement | null;
+    if (!header || !el) return null;
+    const hb = header.getBoundingClientRect();
+    const eb = el.getBoundingClientRect();
+    const verticallyOverlaps = eb.top < hb.bottom && eb.bottom > hb.top;
+    return { verticallyOverlaps, headerBottom: hb.bottom, elTop: eb.top };
+  }, selector);
+  expect(overlap, `missing header or ${selector}`).not.toBeNull();
+  expect(
+    overlap!.verticallyOverlaps,
+    `fixed header overlaps ${selector} (headerBottom=${overlap!.headerBottom}, elTop=${overlap!.elTop})`
+  ).toBeFalsy();
 }
 
 async function assertNoConsoleErrors(page: import('@playwright/test').Page) {
@@ -77,6 +106,10 @@ test.describe('AI ROI calculator', () => {
     expect(visibleText.includes('\u2014'), 'em dash in visible copy').toBeFalsy();
     expect(visibleText.toLowerCase().includes('evernorth')).toBeFalsy();
     expect(visibleText.toLowerCase().includes('experian')).toBeFalsy();
+    expect(visibleText.includes('I BUILD SYSTEMS THAT SURVIVE PRESSURE')).toBeFalsy();
+    await expect(page.locator('.roi-disclaimer')).toHaveText(
+      'ALL FIGURES ARE EXAMPLE INPUTS · RUNS IN YOUR BROWSER, NOTHING IS SENT ANYWHERE'
+    );
 
     await saveShot(page, 'ai-roi-step1-1280');
     await assertNoOverflow(page);
@@ -86,6 +119,7 @@ test.describe('AI ROI calculator', () => {
     await page.locator('#to2').click();
     await expect(page.locator('#p2')).toBeVisible();
     await expect(page.locator('#p1')).toBeHidden();
+    await assertScrolledToTop(page);
     await expect(page.locator('.stepper button[data-go="2"]')).toHaveClass(/active/);
     await expect(page.locator('#upfrontBuild')).toHaveValue('10');
     await expect(page.locator('#grossMonthlyValue')).toHaveValue('6');
@@ -105,6 +139,9 @@ test.describe('AI ROI calculator', () => {
     // Step 3 hire scenario: 1.7 mo vs 8.0 mo
     await page.locator('#to3').click();
     await expect(page.locator('#p3')).toBeVisible();
+    await assertScrolledToTop(page);
+    await assertHeaderDoesNotOverlap(page, '#hero');
+    await assertHeaderDoesNotOverlap(page, '.bars');
     await expect(page.locator('#naive')).toContainText('1.7');
     await expect(page.locator('#real')).toContainText('8.0');
     await expect(page.locator('#verdict')).toContainText('Pays back in 8.0 months');
@@ -134,6 +171,7 @@ test.describe('AI ROI calculator', () => {
     // Copilot preset: never pays back
     await page.locator('#again').click();
     await expect(page.locator('#p1')).toBeVisible();
+    await assertScrolledToTop(page);
     await page.locator('.scard[data-scenario="copilot_hours"]').click();
     await expect(page.locator('.scard[data-scenario="copilot_hours"]')).toHaveAttribute(
       'aria-pressed',
@@ -141,6 +179,8 @@ test.describe('AI ROI calculator', () => {
     );
     await page.locator('#to2').click();
     await page.locator('#to3').click();
+    await assertScrolledToTop(page);
+    await assertHeaderDoesNotOverlap(page, '#hero');
     await expect(page.locator('#naive')).toContainText('2.4');
     await expect(page.locator('#real')).toHaveText('Never pays back');
     await expect(page.locator('#real')).toHaveClass(/never/);
@@ -158,6 +198,9 @@ test.describe('AI ROI calculator', () => {
     await page.locator('#to2').click();
     await page.locator('#to3').click();
     await expect(page.locator('#real')).toContainText('8.0');
+    await assertScrolledToTop(page);
+    await assertHeaderDoesNotOverlap(page, '#hero');
+    await assertHeaderDoesNotOverlap(page, '.gap');
     await saveShot(page, 'ai-roi-step3-mobile-390');
     await assertNoOverflow(page);
     await assertNoHiddenAfterScroll(page);

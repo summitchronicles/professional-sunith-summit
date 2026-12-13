@@ -72,9 +72,12 @@
       if (i === n) b.setAttribute('aria-current', 'step');
       else b.removeAttribute('aria-current');
     });
-    var stepper = root.querySelector('.stepper');
-    var top = stepper.getBoundingClientRect().top + window.pageYOffset - 20;
-    if (window.pageYOffset > top) window.scrollTo(0, Math.max(0, top));
+    // Always reset to the top so the fixed site header never overlays Step 2/3.
+    try {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } catch (e) {
+      window.scrollTo(0, 0);
+    }
     render();
   }
 
