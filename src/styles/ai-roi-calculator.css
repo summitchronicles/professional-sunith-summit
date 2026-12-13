@@ -1,0 +1,1059 @@
+/* Build 01 · AI ROI & Payback Calculator — scoped under .roi-calc */
+.roi-calc {
+  --bg: #0a0a0a;
+  --card: #131313;
+  --card2: #181818;
+  --fg: #e0e0e0;
+  --fg2: #a0a0a0;
+  --muted: #8c8c8c;
+  --ctx: #6a6a6a;
+  --accent: #c44200;
+  --rule: #2e2e2e;
+  --green: #4f9a5a;
+  --amber: #c9962b;
+  --red: #e05252;
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+.roi-calc *,
+.roi-calc *::before,
+.roi-calc *::after {
+  box-sizing: border-box;
+}
+
+.roi-calc [hidden] {
+  display: none !important;
+}
+
+.roi-calc .wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+.roi-calc .kicker {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.roi-calc button {
+  font-family: var(--mono);
+}
+
+.roi-calc button:focus-visible,
+.roi-calc input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* header */
+.roi-calc .topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+}
+
+.roi-calc .topright {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.roi-calc .tag {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  padding: 3px 8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.roi-calc .seg {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+}
+
+.roi-calc .seg button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 6px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.roi-calc .seg button + button {
+  border-left: 1px solid var(--rule);
+}
+
+.roi-calc .seg button[aria-pressed='true'] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.roi-calc .roi-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(40px, 7vw, 60px);
+  line-height: 1.04;
+  margin: 30px 0 12px;
+  letter-spacing: -0.005em;
+  color: var(--fg);
+}
+
+.roi-calc .sub {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.32;
+  color: var(--fg2);
+  margin: 0;
+  max-width: 640px;
+}
+
+/* stepper */
+.roi-calc .stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 34px;
+}
+
+.roi-calc .stepper button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--rule);
+  padding: 10px 0 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ctx);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
+.roi-calc .stepper button .n {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  margin-bottom: 2px;
+}
+
+.roi-calc .stepper button.done {
+  border-top-color: #6a6a6a;
+  color: var(--fg2);
+}
+
+.roi-calc .stepper button.active {
+  border-top-color: var(--accent);
+  color: var(--fg);
+}
+
+.roi-calc .stepper button:hover {
+  color: var(--fg);
+}
+
+/* panels */
+.roi-calc .panel {
+  margin-top: 40px;
+}
+
+.roi-calc .panel h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 42px);
+  line-height: 1.1;
+  margin: 0 0 12px;
+  color: var(--fg);
+}
+
+.roi-calc .lead {
+  margin: 0 0 28px;
+  color: var(--fg2);
+  font-size: 14px;
+  max-width: 600px;
+}
+
+/* step 1 cards */
+.roi-calc .scn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.roi-calc .scard {
+  appearance: none;
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  color: var(--fg);
+  padding: 24px 26px 22px;
+  cursor: pointer;
+  border-radius: 0;
+  position: relative;
+}
+
+.roi-calc .scard:hover {
+  border-color: var(--ctx);
+}
+
+.roi-calc .scard[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--card2);
+}
+
+.roi-calc .scard .radio {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--ctx);
+}
+
+.roi-calc .scard[aria-pressed='true'] .radio {
+  border-color: var(--accent);
+  background: radial-gradient(circle, var(--accent) 0 5px, transparent 6px);
+}
+
+.roi-calc .pill {
+  display: inline-block;
+  border: 1px solid var(--rule);
+  color: var(--fg2);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  margin-bottom: 12px;
+  max-width: 100%;
+}
+
+.roi-calc .scard[aria-pressed='true'] .pill {
+  border-color: #5a2a12;
+  color: #e0a07e;
+}
+
+.roi-calc .sname {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(26px, 4vw, 32px);
+  line-height: 1.12;
+  color: var(--fg);
+  padding-right: 34px;
+}
+
+.roi-calc .sline {
+  display: block;
+  margin-top: 10px;
+  color: var(--fg2);
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.roi-calc .sload {
+  display: block;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dotted var(--rule);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* actions */
+.roi-calc .actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+
+.roi-calc .actions.end {
+  justify-content: flex-end;
+}
+
+.roi-calc .btn {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #f5f5f5;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  padding: 14px 24px;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.roi-calc .btn:hover {
+  background: #d44a02;
+  border-color: #d44a02;
+}
+
+.roi-calc .btn.ghost {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--fg2);
+}
+
+.roi-calc .btn.ghost:hover {
+  border-color: #5a5a5a;
+  color: var(--fg);
+}
+
+/* step 2 */
+.roi-calc .from {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.roi-calc .from b {
+  font-weight: 400;
+  color: var(--fg2);
+}
+
+.roi-calc .from .edited {
+  color: var(--accent);
+}
+
+.roi-calc .q {
+  padding: 26px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.roi-calc .q:first-of-type {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.roi-calc .qhead {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+}
+
+.roi-calc .qn {
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  flex: none;
+  width: 18px;
+}
+
+.roi-calc .qt {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.6vw, 28px);
+  line-height: 1.18;
+  color: var(--fg);
+  margin: 0;
+  font-weight: 400;
+}
+
+.roi-calc .qbody {
+  margin: 16px 0 0 32px;
+}
+
+.roi-calc .why {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+  max-width: 520px;
+}
+
+.roi-calc .inwrap {
+  position: relative;
+  width: 240px;
+  max-width: 100%;
+}
+
+.roi-calc .inwrap input {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 20px;
+  padding: 12px 56px 12px 14px;
+  border-radius: 0;
+  text-align: left;
+}
+
+.roi-calc .inwrap .unit {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.roi-calc .sublabel {
+  display: block;
+  margin: 20px 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.roi-calc .sublabel:first-child {
+  margin-top: 0;
+}
+
+.roi-calc .panel h2 + .from {
+  margin-top: -2px;
+}
+
+.roi-calc .cash {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.roi-calc .cash button {
+  appearance: none;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  color: var(--fg2);
+  font-size: 13px;
+  padding: 13px 14px;
+  cursor: pointer;
+  border-radius: 0;
+  line-height: 1.35;
+}
+
+.roi-calc .cash button:hover {
+  border-color: var(--ctx);
+}
+
+.roi-calc .cash button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--card2);
+  color: var(--fg);
+}
+
+.roi-calc .rateblock {
+  transition: opacity 0.2s;
+}
+
+.roi-calc .rateblock.dim .rateinner {
+  opacity: 0.38;
+}
+
+.roi-calc .rate {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.roi-calc .rate output {
+  min-width: 48px;
+  text-align: right;
+  color: var(--fg);
+  font-size: 16px;
+}
+
+.roi-calc input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 22px;
+}
+
+.roi-calc input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--rule);
+  border: none;
+  border-radius: 0;
+}
+
+.roi-calc input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.roi-calc input[type='range']::-moz-range-track {
+  height: 4px;
+  background: var(--rule);
+  border: none;
+  border-radius: 0;
+}
+
+.roi-calc input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.roi-calc .chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.roi-calc .chips button {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--fg2);
+  font-size: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.roi-calc .chips button:hover {
+  border-color: var(--ctx);
+}
+
+.roi-calc .chips button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
+.roi-calc .dimnote {
+  display: none;
+  margin: 12px 0 0;
+  color: #e0a07e;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.roi-calc .rateblock.dim .dimnote {
+  display: block;
+}
+
+/* step 3 */
+.roi-calc .compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.roi-calc .hcol {
+  padding: 28px 0 26px;
+}
+
+.roi-calc .hcol + .hcol {
+  padding-left: 36px;
+  border-left: 1px solid var(--rule);
+}
+
+.roi-calc .hcol .lbl {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.roi-calc .big {
+  font-family: var(--serif);
+  font-size: clamp(56px, 10vw, 84px);
+  line-height: 1;
+  margin: 14px 0 6px;
+  color: var(--muted);
+}
+
+.roi-calc .big.real {
+  font-size: clamp(72px, 13vw, 124px);
+  color: var(--accent);
+  margin-top: 8px;
+}
+
+.roi-calc .big.real.never {
+  font-size: clamp(44px, 8vw, 68px);
+  line-height: 1.04;
+  color: var(--red);
+  padding: 10px 0 6px;
+}
+
+.roi-calc .big .mo {
+  font-size: 0.3em;
+  color: var(--fg2);
+  margin-left: 8px;
+}
+
+.roi-calc .big:not(.real) .mo {
+  color: var(--ctx);
+}
+
+.roi-calc .hcol .cap {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.roi-calc .bars {
+  margin-top: 30px;
+}
+
+.roi-calc .brow + .brow {
+  margin-top: 22px;
+}
+
+.roi-calc .bhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--fg2);
+}
+
+.roi-calc .bhead b {
+  font-weight: 400;
+  color: var(--fg);
+}
+
+.roi-calc .track {
+  position: relative;
+  height: 22px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  display: flex;
+  overflow: hidden;
+}
+
+.roi-calc .seg1 {
+  height: 100%;
+  transition: width 0.45s ease;
+  flex: none;
+  min-width: 0;
+}
+
+.roi-calc .seg1.slide {
+  background: var(--ctx);
+}
+
+.roi-calc .seg1.wait {
+  background: repeating-linear-gradient(135deg, #2e2e2e 0 6px, #232323 6px 12px);
+}
+
+.roi-calc .seg1.post {
+  background: var(--accent);
+}
+
+.roi-calc .seg1.never {
+  background: var(--red);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a0a0a;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.roi-calc .axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--ctx);
+  font-size: 11px;
+}
+
+.roi-calc .legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  color: var(--fg2);
+  font-size: 12px;
+}
+
+.roi-calc .legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  vertical-align: -1px;
+}
+
+.roi-calc .legend .lw {
+  background: repeating-linear-gradient(135deg, #3a3a3a 0 3px, #262626 3px 6px);
+  border: 1px solid #3a3a3a;
+}
+
+.roi-calc .legend .lp {
+  background: var(--accent);
+}
+
+.roi-calc .gap {
+  margin-top: 30px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--accent);
+  padding: 18px 22px;
+}
+
+.roi-calc .gap .kicker {
+  color: var(--fg2);
+  margin-bottom: 10px;
+}
+
+.roi-calc .gap p {
+  margin: 0;
+  color: var(--fg);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.roi-calc .gap p + p {
+  margin-top: 10px;
+  color: var(--fg2);
+}
+
+.roi-calc .verdict {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 16px 22px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+}
+
+.roi-calc .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-block;
+}
+
+.roi-calc .dot.green {
+  background: var(--green);
+}
+
+.roi-calc .dot.amber {
+  background: var(--amber);
+}
+
+.roi-calc .dot.red {
+  background: var(--red);
+}
+
+.roi-calc .verdict .dot {
+  margin-top: 11px;
+}
+
+.roi-calc .verdict .lbl {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+}
+
+.roi-calc .verdict p {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--fg);
+}
+
+.roi-calc .drawerbtn {
+  appearance: none;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--fg2);
+  font-size: 13px;
+  padding: 14px 18px;
+  cursor: pointer;
+  text-align: left;
+  border-radius: 0;
+}
+
+.roi-calc .drawerbtn:hover {
+  border-color: #5a5a5a;
+  color: var(--fg);
+}
+
+.roi-calc .drawerbtn .car {
+  flex: none;
+  font-size: 14px;
+}
+
+.roi-calc .drawer {
+  border: 1px solid var(--rule);
+  border-top: 0;
+  background: var(--card);
+  padding: 20px 22px 18px;
+}
+
+.roi-calc .dnote {
+  margin: 0 0 16px;
+  color: var(--fg2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.roi-calc .dtoggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  border-top: 1px dotted var(--rule);
+  border-bottom: 1px dotted var(--rule);
+}
+
+.roi-calc .dtoggle .lt {
+  font-size: 13px;
+  color: var(--fg);
+}
+
+.roi-calc .dtoggle .ls {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.roi-calc .amort {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dotted var(--rule);
+}
+
+.roi-calc .amort.show {
+  display: flex;
+}
+
+.roi-calc .amort label {
+  font-size: 13px;
+  color: var(--fg2);
+}
+
+.roi-calc .amort .inwrap {
+  width: 130px;
+}
+
+.roi-calc .amort .inwrap input {
+  font-size: 16px;
+  padding: 8px 40px 8px 10px;
+}
+
+.roi-calc .amort .inwrap .unit {
+  right: 10px;
+  font-size: 12px;
+}
+
+.roi-calc .dsec {
+  margin-top: 20px;
+}
+
+.roi-calc .rows {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roi-calc .rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--rule);
+  color: var(--fg2);
+  font-size: 13px;
+}
+
+.roi-calc .rows li:last-child {
+  border-bottom: 0;
+}
+
+.roi-calc .rows li span:last-child {
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.roi-calc .rows small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.roi-calc .assume {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+
+.roi-calc .roi-disclaimer {
+  margin-top: 56px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  color: var(--ctx);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+
+.roi-calc .roi-disclaimer span {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .roi-calc .wrap {
+    padding: 22px 18px 48px;
+  }
+
+  .roi-calc .roi-title {
+    margin-top: 24px;
+  }
+
+  .roi-calc .sub {
+    font-size: 20px;
+  }
+
+  .roi-calc .stepper {
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  .roi-calc .stepper button {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+
+  .roi-calc .scard {
+    padding: 20px 18px 18px;
+  }
+
+  .roi-calc .scard .radio {
+    top: 20px;
+    right: 16px;
+  }
+
+  .roi-calc .qbody {
+    margin-left: 0;
+  }
+
+  .roi-calc .qhead {
+    gap: 10px;
+  }
+
+  .roi-calc .cash {
+    grid-template-columns: 1fr;
+  }
+
+  .roi-calc .compare.isnever {
+    grid-template-columns: 1fr;
+  }
+
+  .roi-calc .compare.isnever .hcol + .hcol {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .roi-calc .hcol {
+    padding: 22px 0 20px;
+  }
+
+  .roi-calc .hcol + .hcol {
+    padding-left: 18px;
+  }
+
+  .roi-calc .compare:not(.isnever) .big {
+    font-size: 56px;
+  }
+
+  .roi-calc .compare:not(.isnever) .big.real {
+    font-size: 84px;
+  }
+
+  .roi-calc .compare:not(.isnever) .hcol .cap {
+    font-size: 12px;
+  }
+
+  .roi-calc .big.real.never {
+    font-size: 48px;
+  }
+
+  .roi-calc .actions.s3 {
+    flex-direction: column;
+  }
+
+  .roi-calc .actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .roi-calc .actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .roi-calc .gap {
+    padding: 16px 16px;
+  }
+
+  .roi-calc .verdict {
+    padding: 14px 16px;
+  }
+
+  .roi-calc .drawer {
+    padding: 16px 16px 14px;
+  }
+}

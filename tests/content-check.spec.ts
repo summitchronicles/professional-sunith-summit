@@ -181,13 +181,17 @@ test('site pages have no hidden content, no overflow, and hero/header layout is 
         fullPage: false,
       });
 
-      // No hidden content after scroll (whole main area)
+      // No hidden content after scroll (whole main area).
+      // Skip [hidden] nodes (intentional step panels / drawers) and ancestors thereof.
       const hiddenCount = await page.evaluate(() => {
         const root = document.querySelector('main') || document.body;
         const nodes = root.querySelectorAll<HTMLElement>('*');
         let hidden = 0;
         nodes.forEach((el) => {
+          if (el.hasAttribute('hidden') || el.closest('[hidden]')) return;
           const cs = window.getComputedStyle(el);
+          if (cs.display === 'none') return;
+          // Soft dimming (e.g. inactive calculator controls) is not "hidden content"
           if (cs.opacity === '0' || cs.visibility === 'hidden') hidden++;
         });
         return hidden;
