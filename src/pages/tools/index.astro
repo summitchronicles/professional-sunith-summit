@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+
+const title = 'Tools';
+const description =
+  'Practical tools from Sunith Kumar Kokku, starting with the Build 01 AI ROI and payback calculator.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="tools">
+    <p class="mono tools-kicker">Build 01 · Useful AI</p>
+    <h1>Tools</h1>
+    <p class="tools-lead">
+      Small utilities for leaders who need to pressure-test a case before budget review.
+    </p>
+
+    <a class="tool-link" href="/tools/ai-roi-calculator/">
+      <span class="tool-meta mono">Calculator · EXAMPLE NUMBERS</span>
+      <span class="tool-title">Will your AI pitch survive the CFO?</span>
+      <span class="tool-copy">
+        A 3-step guided ROI and payback calculator that shows the gap between a slide deck and what
+        Finance actually counts as cash.
+      </span>
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .tools {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--content-padding) var(--space-2xl);
+  }
+
+  .tools-kicker {
+    margin: 0 0 var(--space-md);
+  }
+
+  .tools h1 {
+    margin: 0 0 var(--space-md);
+  }
+
+  .tools-lead {
+    margin: 0 0 var(--space-xl);
+    color: var(--color-text-secondary);
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .tool-link {
+    display: block;
+    padding: var(--space-lg) 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--transition-slow);
+  }
+
+  .tool-link:hover {
+    border-color: #6a6a6a;
+  }
+
+  .tool-meta {
+    display: block;
+    margin-bottom: var(--space-sm);
+    color: var(--color-accent);
+  }
+
+  .tool-title {
+    display: block;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    margin-bottom: var(--space-sm);
+  }
+
+  .tool-copy {
+    display: block;
+    color: var(--color-text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+</style>

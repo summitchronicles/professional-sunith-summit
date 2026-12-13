@@ -1,0 +1,309 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import '../../styles/ai-roi-calculator.css';
+
+const calcJs = fs.readFileSync(path.resolve('src/lib/calc.cjs'), 'utf8');
+const appJs = fs.readFileSync(path.resolve('src/scripts/ai-roi-app.js'), 'utf8');
+
+const title = 'Will your AI pitch survive the CFO?';
+const description =
+  'Test an AI business case before your budget review. Built for GCC leaders and anyone learning how CFOs judge tech spend. Build 01 by Sunith Kumar Kokku.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="roi-calc" id="roi-calc">
+    <div class="wrap">
+      <div class="topbar">
+        <p class="kicker">Build 01 · Useful AI</p>
+        <div class="topright">
+          <span class="tag">EXAMPLE NUMBERS</span>
+          <div class="seg" role="group" aria-label="Currency labels">
+            <button type="button" data-cur="INR" aria-pressed="true">₹ Lakhs</button>
+            <button type="button" data-cur="USD" aria-pressed="false">$K</button>
+          </div>
+        </div>
+      </div>
+
+      <header>
+        <h1 class="roi-title">Will your AI pitch survive the CFO?</h1>
+        <p class="sub">
+          Test an AI business case before your budget review. Built for GCC leaders and anyone
+          learning how CFOs judge tech spend.
+        </p>
+      </header>
+
+      <nav class="stepper" aria-label="Progress">
+        <button type="button" data-go="1"><span class="n">STEP 1</span>1. Situation</button>
+        <button type="button" data-go="2"><span class="n">STEP 2</span>2. Numbers</button>
+        <button type="button" data-go="3"><span class="n">STEP 3</span>3. CFO Verdict</button>
+      </nav>
+
+      <!-- STEP 1 -->
+      <section class="panel" id="p1" aria-labelledby="h1s">
+        <h2 id="h1s">What are you pitching?</h2>
+        <p class="lead">
+          You are asking leadership for budget. Pick the closest situation to load a realistic
+          example and see how Finance classifies it.
+        </p>
+        <div class="scn" id="scn" role="group" aria-label="Pitch situation"></div>
+        <div class="actions end">
+          <button type="button" class="btn" id="to2">Next: Enter your numbers →</button>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="panel" id="p2" hidden aria-labelledby="h2s">
+        <h2 id="h2s">Your pitch vs CFO reality</h2>
+        <p class="from" id="from"></p>
+        <form id="form" autocomplete="off" onsubmit="return false">
+          <div class="q">
+            <div class="qhead">
+              <span class="qn">1</span>
+              <label class="qt" for="upfrontBuild">What will it cost to build or set up?</label>
+            </div>
+            <div class="qbody">
+              <div class="inwrap">
+                <input type="number" id="upfrontBuild" min="0" step="0.5" inputmode="decimal" />
+                <span class="unit u-money"></span>
+              </div>
+              <p class="why">A CFO starts with the cash you commit before anything works.</p>
+            </div>
+          </div>
+          <div class="q">
+            <div class="qhead">
+              <span class="qn">2</span>
+              <label class="qt" for="monthsToProd">How many months until it goes live?</label>
+            </div>
+            <div class="qbody">
+              <div class="inwrap">
+                <input type="number" id="monthsToProd" min="0" step="1" inputmode="decimal" />
+                <span class="unit">mo</span>
+              </div>
+              <p class="why">
+                Nothing is saved while you build, so every month of delay pushes payback later.
+              </p>
+            </div>
+          </div>
+          <div class="q">
+            <div class="qhead">
+              <span class="qn">3</span>
+              <label class="qt" for="monthlyRunCost">What will it cost every month once live?</label>
+            </div>
+            <div class="qbody">
+              <div class="inwrap">
+                <input type="number" id="monthlyRunCost" min="0" step="0.1" inputmode="decimal" />
+                <span class="unit u-money"></span>
+              </div>
+              <p class="why">
+                Unlike one-off software, AI bills every month for tokens, cloud, and upkeep.
+              </p>
+            </div>
+          </div>
+          <div class="q">
+            <div class="qhead">
+              <span class="qn">4</span>
+              <span class="qt" id="q4t"
+                >What monthly saving are you pitching, and which budget line actually changes?</span
+              >
+            </div>
+            <div class="qbody">
+              <label class="sublabel" for="grossMonthlyValue">Monthly saving you are pitching</label>
+              <div class="inwrap">
+                <input
+                  type="number"
+                  id="grossMonthlyValue"
+                  min="0"
+                  step="0.5"
+                  inputmode="decimal"
+                />
+                <span class="unit u-money"></span>
+              </div>
+              <p class="why">
+                This is the number on the slide, before anyone checks how much of it is real cash.
+              </p>
+
+              <span class="sublabel" id="cashLbl" style="margin-top:26px"
+                >Where does the saving become cash?</span
+              >
+              <div class="cash" role="group" aria-labelledby="cashLbl">
+                <button type="button" data-event="avoided_hire" aria-pressed="false"
+                  >Avoided hire</button
+                >
+                <button type="button" data-event="vendor_bill" aria-pressed="false"
+                  >Lower vendor bill</button
+                >
+                <button type="button" data-event="revenue_work" aria-pressed="false"
+                  >New revenue work</button
+                >
+                <button type="button" data-event="hours_only" aria-pressed="false"
+                  >Hours saved only (no cash)</button
+                >
+              </div>
+              <p class="why">
+                A CFO asks which budget line actually changes. If none does, the saving is not cash.
+              </p>
+
+              <div class="rateblock" id="rateBlock" style="margin-top:26px">
+                <span class="sublabel" id="rateLbl">How much of it becomes real cash?</span>
+                <div class="rateinner">
+                  <div class="rate">
+                    <input
+                      type="range"
+                      id="realisationRate"
+                      min="0"
+                      max="100"
+                      step="5"
+                      aria-labelledby="rateLbl"
+                    />
+                    <output id="rateOut" for="realisationRate">50%</output>
+                  </div>
+                  <div class="chips" role="group" aria-label="Realisation rate rules of thumb">
+                    <button type="button" data-rate="25" aria-pressed="false"
+                      >25% Conservative</button
+                    >
+                    <button type="button" data-rate="50" aria-pressed="false">50% Typical</button>
+                    <button type="button" data-rate="75" aria-pressed="false"
+                      >75% Contractual</button
+                    >
+                  </div>
+                  <p class="why">
+                    Claims rarely land in full. These chips are rules of thumb for this tool, not
+                    benchmarks.
+                  </p>
+                </div>
+                <p class="dimnote">
+                  Hours saved only means no budget line changes, so this rate converts nothing to
+                  cash until you pick a cash event above.
+                </p>
+              </div>
+            </div>
+          </div>
+        </form>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="back1">← Back to situation</button>
+          <button type="button" class="btn" id="to3">See the CFO verdict →</button>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="panel" id="p3" hidden aria-labelledby="h3s">
+        <h2 id="h3s">Your slide vs your CFO</h2>
+        <div class="compare" id="hero">
+          <div class="hcol">
+            <span class="lbl">Your slide says</span>
+            <div class="big" id="naive">1.7<span class="mo">mo</span></div>
+            <p class="cap">Build cost ÷ value claimed.</p>
+          </div>
+          <div class="hcol">
+            <span class="lbl">Your CFO sees</span>
+            <div class="big real" id="real">8.0<span class="mo">mo</span></div>
+            <p class="cap" id="realCap"></p>
+          </div>
+        </div>
+
+        <div class="bars" aria-label="Payback comparison">
+          <div class="brow">
+            <div class="bhead"><span>Slide-deck payback</span><b id="slideVal"></b></div>
+            <div class="track">
+              <div class="seg1 slide" id="barSlide" style="width:0"></div>
+            </div>
+          </div>
+          <div class="brow">
+            <div class="bhead"><span>Real calendar payback</span><b id="realVal"></b></div>
+            <div class="track" id="realTrack">
+              <div class="seg1 wait" id="barWait" style="width:0"></div>
+              <div class="seg1 post" id="barPost" style="width:0"></div>
+              <div class="seg1 never" id="barNever" hidden>No cash payback</div>
+            </div>
+            <div class="axis" id="axis"></div>
+            <div class="legend" id="legend"></div>
+          </div>
+        </div>
+
+        <div class="gap" aria-live="polite">
+          <p class="kicker">Why the gap happened</p>
+          <p id="gap1"></p>
+          <p id="gap2"></p>
+        </div>
+        <div class="verdict">
+          <span class="dot" id="dot"></span>
+          <div><span class="lbl">CFO verdict</span><p id="verdict"></p></div>
+        </div>
+
+        <button
+          type="button"
+          class="drawerbtn"
+          id="drawerBtn"
+          aria-expanded="false"
+          aria-controls="drawer"
+        >
+          <span id="drawerTxt">Show 12-month cash, P&amp;L &amp; OpEx/CapEx breakdown</span>
+          <span class="car" id="drawerCar">▾</span>
+        </button>
+        <div class="drawer" id="drawer" hidden>
+          <p class="dnote">
+            Development builds can sometimes be CapEx, spreading the build over 3 years on the
+            P&amp;L. Ongoing AI tokens and support are OpEx. Either way, cash leaves the bank on day
+            one.
+          </p>
+          <div class="dtoggle">
+            <div>
+              <span class="lt">Accounting treatment</span>
+              <span class="ls"
+                >Changes when the build hits profit, never when cash leaves the bank.</span
+              >
+            </div>
+            <div class="seg" role="group" aria-label="Accounting treatment">
+              <button type="button" data-acct="opex" aria-pressed="true">OpEx</button>
+              <button type="button" data-acct="capex" aria-pressed="false">CapEx</button>
+            </div>
+          </div>
+          <div class="amort" id="amortRow">
+            <label for="amortYears">Amortisation years (CapEx only)</label>
+            <div class="inwrap">
+              <input type="number" id="amortYears" min="1" step="1" inputmode="decimal" />
+              <span class="unit">yrs</span>
+            </div>
+          </div>
+          <div class="dsec">
+            <p class="kicker">Monthly cash math</p>
+            <ul class="rows">
+              <li><span>Realised monthly saving</span><span id="realised"></span></li>
+              <li>
+                <span>Net monthly cash saving <small>(after run cost)</small></span>
+                <span id="net"></span>
+              </li>
+              <li><span>Post-launch payback</span><span id="post"></span></li>
+            </ul>
+          </div>
+          <div class="dsec">
+            <p class="kicker">First 12 months &amp; P&amp;L</p>
+            <ul class="rows">
+              <li><span>Year-1 cash outflow</span><span id="cash"></span></li>
+              <li>
+                <span>Year-1 P&amp;L hit <small id="acctTag"></small></span><span id="pl"></span>
+              </li>
+              <li><span>Year-1 realised savings</span><span id="y1sav"></span></li>
+              <li><span>12-month net cash position</span><span id="net12"></span></li>
+            </ul>
+            <p class="assume" id="assume"></p>
+          </div>
+        </div>
+
+        <div class="actions s3">
+          <button type="button" class="btn ghost" id="back2">← Adjust numbers</button>
+          <button type="button" class="btn ghost" id="again">Try another scenario</button>
+        </div>
+      </section>
+
+      <div class="roi-disclaimer">
+        <span>ALL FIGURES ARE EXAMPLE INPUTS · RUNS IN YOUR BROWSER, NOTHING IS SENT ANYWHERE</span>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline set:html={calcJs} />
+  <script is:inline set:html={appJs} />
+</BaseLayout>

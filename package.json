@@ -7,7 +7,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test:content": "playwright test -c playwright.config.ts"
+    "test:calc": "node tests/test-calc.cjs",
+    "test:content": "playwright test -c playwright.config.ts",
+    "test": "npm run test:calc && npm run test:content"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.13",

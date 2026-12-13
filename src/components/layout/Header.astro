@@ -4,6 +4,7 @@ const currentPath = Astro.url.pathname;
 const links = [
   { href: '/#work', label: 'Work' },
   { href: '/#thinking', label: 'Thinking' },
+  { href: '/tools/', label: 'Tools' },
   { href: '/#contact', label: 'Contact' },
 ];
 ---
@@ -26,7 +27,15 @@ const links = [
         <li>
           <a
             href={href}
-            class:list={['nav-link', { active: currentPath.startsWith(`/${label.toLowerCase()}/`) }]}
+            class:list={[
+              'nav-link',
+              {
+                active:
+                  label === 'Tools'
+                    ? currentPath.startsWith('/tools')
+                    : currentPath.startsWith(`/${label.toLowerCase()}/`),
+              },
+            ]}
           >
             {label}
           </a>

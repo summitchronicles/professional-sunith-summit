@@ -24,6 +24,9 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Run calculator unit tests
+        run: npm run test:calc
+
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
