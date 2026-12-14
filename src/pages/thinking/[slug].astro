@@ -47,13 +47,14 @@ const published = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric'
 
 <style>
   .essay {
-    max-width: var(--measure);
+    max-width: var(--content-width);
     margin: 0 auto;
-    padding: 0 var(--content-padding);
+    padding: 0 var(--content-padding) var(--space-2xl);
   }
 
   .essay-header {
     padding: var(--space-3xl) 0 var(--space-xl);
+    max-width: min(48rem, 100%);
   }
 
   .back-link {
@@ -81,6 +82,11 @@ const published = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric'
 
   .essay-body {
     max-width: var(--measure);
+  }
+
+  .essay :global(.newsletter) {
+    margin-left: 0;
+    margin-right: 0;
   }
 
   .essay-body :global(p) {

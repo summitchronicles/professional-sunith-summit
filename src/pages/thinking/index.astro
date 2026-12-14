@@ -38,37 +38,45 @@ const formatDate = (date: Date) =>
 </BaseLayout>
 
 <style>
-  /* Reuse essay page container and header styles */
   .essay {
-    max-width: var(--measure);
+    max-width: var(--content-width);
     margin: 0 auto;
-    padding: 0 var(--content-padding);
+    padding: 0 var(--content-padding) var(--space-2xl);
   }
 
   .essay-header {
     padding: var(--space-3xl) 0 var(--space-xl);
   }
 
-  /* Reuse list and row styles from home page */
+  .essay-header h1 {
+    max-width: 18ch;
+  }
+
   .essay-list {
-    margin-top: var(--space-2xl);
+    margin-top: var(--space-xl);
     border-top: 1px solid var(--color-border);
   }
 
   .essay-row {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     gap: var(--space-lg);
     padding: var(--space-lg) 0;
     border-bottom: 1px solid var(--color-border);
     transition: color var(--transition-slow);
   }
 
+  .essay-row span:first-child {
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.25;
+  }
+
   .essay-list p {
     margin-top: calc(var(--space-sm) * -1);
     margin-bottom: var(--space-lg);
     color: var(--color-text-secondary);
-    max-width: 48ch;
+    max-width: 62ch;
   }
 
   @media (max-width: 760px) {

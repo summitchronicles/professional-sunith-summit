@@ -33,7 +33,7 @@ const { Content } = await render(entry);
 
 <style>
   .work-story {
-    max-width: var(--measure);
+    max-width: var(--content-width);
     margin: 0 auto;
     padding: 0 var(--content-padding) var(--space-2xl);
   }
@@ -41,6 +41,7 @@ const { Content } = await render(entry);
   .work-header {
     padding: var(--space-3xl) 0 var(--space-xl);
     border-bottom: 1px solid var(--color-border);
+    max-width: min(48rem, 100%);
   }
 
   .back-link {
@@ -65,6 +66,7 @@ const { Content } = await render(entry);
 
   .work-body {
     padding-top: var(--space-xl);
+    max-width: var(--measure);
   }
 
   .work-body :global(h2) {
