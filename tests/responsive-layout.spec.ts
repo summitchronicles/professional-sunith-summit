@@ -186,4 +186,103 @@ test.describe('responsive layout', () => {
     expect(layout!.columns).toBeGreaterThanOrEqual(2);
     expect(layout!.wrapWidth).toBeGreaterThan(1000);
   });
+
+  test('calculator step 3 keeps compare figures close inside a shared column', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.goto('/tools/ai-roi-calculator/', { waitUntil: 'networkidle' });
+    await page.locator('#to2').click();
+    await page.locator('#to3').click();
+
+    const layout = await page.evaluate(() => {
+      const panel = document.querySelector('#p3') as HTMLElement | null;
+      const cols = Array.from(document.querySelectorAll('#p3 .hcol')) as HTMLElement[];
+      const bars = document.querySelector('#p3 .bars') as HTMLElement | null;
+      const drawerBtn = document.querySelector('#p3 .drawerbtn') as HTMLElement | null;
+      if (!panel || cols.length < 2 || !bars || !drawerBtn) return null;
+      const left = cols[0].getBoundingClientRect();
+      const right = cols[1].getBoundingClientRect();
+      const panelBox = panel.getBoundingClientRect();
+      const barsBox = bars.getBoundingClientRect();
+      const drawerBox = drawerBtn.getBoundingClientRect();
+      return {
+        panelWidth: panelBox.width,
+        gapBetweenFigures: Math.round(right.left - left.right),
+        barsAlignsLeft: Math.abs(barsBox.left - panelBox.left) < 2,
+        drawerAlignsLeft: Math.abs(drawerBox.left - panelBox.left) < 2,
+        drawerAlignsRight: Math.abs(drawerBox.right - panelBox.right) < 2,
+      };
+    });
+
+    expect(layout, 'step 3 layout missing').not.toBeNull();
+    expect(layout!.panelWidth, 'step 3 panel should stay around 60-64rem').toBeLessThanOrEqual(64 * 16 + 8);
+    expect(layout!.panelWidth).toBeGreaterThan(40 * 16);
+    expect(layout!.gapBetweenFigures, 'figures should sit close together').toBeLessThan(80);
+    expect(layout!.barsAlignsLeft).toBeTruthy();
+    expect(layout!.drawerAlignsLeft).toBeTruthy();
+    expect(layout!.drawerAlignsRight).toBeTruthy();
+  });
+
+  test('essay full lines average 75 characters or fewer at 1920', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.goto('/thinking/gcc-decision-rights/', { waitUntil: 'networkidle' });
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(80);
+
+    const stats = await page.evaluate(() => {
+      const root = document.querySelector('.essay-body') || document.querySelector('.prose');
+      if (!root) return { avg: 999, samples: 0, measure: '' };
+      const paras = Array.from(root.querySelectorAll('p')) as HTMLElement[];
+      const lengths: number[] = [];
+      for (const p of paras) {
+        const text = (p.innerText || '').replace(/\s+/g, ' ').trim();
+        if (text.length < 80) continue;
+        const width = p.getBoundingClientRect().width;
+        if (width < 40) continue;
+        const probe = document.createElement('span');
+        probe.style.cssText =
+          'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit;';
+        probe.textContent = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        p.appendChild(probe);
+        const charWidth = probe.getBoundingClientRect().width / 36;
+        probe.remove();
+        if (!charWidth) continue;
+        const charsPerLine = width / charWidth;
+        lengths.push(charsPerLine);
+      }
+      const avg = lengths.length
+        ? lengths.reduce((a, b) => a + b, 0) / lengths.length
+        : 999;
+      return {
+        avg,
+        samples: lengths.length,
+        measure: getComputedStyle(document.documentElement).getPropertyValue('--measure').trim(),
+      };
+    });
+
+    expect(stats.measure).toBe('62ch');
+    expect(stats.samples, 'expected several full essay paragraphs').toBeGreaterThan(2);
+    expect(stats.avg, `avg full-line chars was ${stats.avg}`).toBeLessThanOrEqual(75);
+  });
+
+  test('essay reading column is centred in the wide shell at 1920', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.goto('/thinking/gcc-decision-rights/', { waitUntil: 'networkidle' });
+
+    const box = await page.evaluate(() => {
+      const shell = document.querySelector('.essay') as HTMLElement | null;
+      const body = document.querySelector('.essay-body') as HTMLElement | null;
+      if (!shell || !body) return null;
+      const s = shell.getBoundingClientRect();
+      const b = body.getBoundingClientRect();
+      return {
+        shellCenter: (s.left + s.right) / 2,
+        bodyCenter: (b.left + b.right) / 2,
+        bodyWidth: b.width,
+      };
+    });
+
+    expect(box).not.toBeNull();
+    expect(Math.abs(box!.shellCenter - box!.bodyCenter), 'essay body should be centred in shell').toBeLessThan(4);
+    expect(box!.bodyWidth).toBeLessThan(720);
+  });
 });

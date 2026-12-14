@@ -36,12 +36,21 @@ const { Content } = await render(entry);
     max-width: var(--content-width);
     margin: 0 auto;
     padding: 0 var(--content-padding) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .work-header,
+  .work-body,
+  .work-contact {
+    width: 100%;
+    max-width: var(--measure);
   }
 
   .work-header {
     padding: var(--space-3xl) 0 var(--space-xl);
     border-bottom: 1px solid var(--color-border);
-    max-width: min(48rem, 100%);
   }
 
   .back-link {
@@ -66,7 +75,6 @@ const { Content } = await render(entry);
 
   .work-body {
     padding-top: var(--space-xl);
-    max-width: var(--measure);
   }
 
   .work-body :global(h2) {

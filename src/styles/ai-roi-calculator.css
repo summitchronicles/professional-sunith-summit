@@ -1114,17 +1114,29 @@
     max-width: 52rem;
   }
 
-  .roi-calc .compare {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: 0 2rem;
+  /* Step 3: one centred column so compare, bars, gap, verdict and drawer share edges. */
+  .roi-calc #p3 {
+    max-width: 62rem;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .roi-calc .bars {
-    max-width: 54rem;
+  .roi-calc #p3 .compare {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 0 1.25rem;
   }
 
-  .roi-calc .gap,
-  .roi-calc .verdict {
-    max-width: 54rem;
+  .roi-calc #p3 .hcol + .hcol {
+    padding-left: 1.25rem;
+  }
+
+  .roi-calc #p3 .bars,
+  .roi-calc #p3 .gap,
+  .roi-calc #p3 .verdict,
+  .roi-calc #p3 .drawerbtn,
+  .roi-calc #p3 .drawer,
+  .roi-calc #p3 .actions {
+    max-width: none;
+    width: 100%;
   }
 }

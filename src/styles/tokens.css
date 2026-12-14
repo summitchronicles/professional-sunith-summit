@@ -23,10 +23,10 @@
   --space-3xl: 12rem;
 
   /* Layout
-     --measure keeps long-form prose at ~65–75 characters.
+     --measure keeps long-form prose readable (~65–75 characters).
      --content-width grows with the viewport so chrome, indexes,
      and multi-column surfaces use desktop/widescreen space. */
-  --measure: 70ch;
+  --measure: 62ch;
   --content-padding: var(--space-lg);
   --content-width: 68rem;
 

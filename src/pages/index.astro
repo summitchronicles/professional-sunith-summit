@@ -437,13 +437,14 @@ const formatDate = (date: Date) =>
   }
 
   .focus-list {
+    max-width: 52rem;
     border-top: 1px solid var(--color-border);
   }
 
   .focus-row {
     display: grid;
-    grid-template-columns: 3rem minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: var(--space-lg);
+    grid-template-columns: 3rem minmax(0, 12rem) minmax(0, 1fr);
+    gap: var(--space-md) var(--space-lg);
     align-items: baseline;
     padding: var(--space-lg) 0;
     border-bottom: 1px solid var(--color-border);
@@ -462,12 +463,13 @@ const formatDate = (date: Date) =>
   }
 
   .work-list {
+    max-width: 56rem;
     border-top: 1px solid var(--color-border);
   }
 
   .work-item {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
     gap: var(--space-md) var(--space-xl);
     padding: var(--space-lg) 0;
     border-bottom: 1px solid var(--color-border);
@@ -636,22 +638,9 @@ const formatDate = (date: Date) =>
   @media (min-width: 1440px) {
     .focus-intro,
     .work-heading {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: var(--space-2xl);
-    }
-
-    .focus-intro p,
-    .work-heading p {
-      max-width: 42ch;
-    }
-
-    .work-item {
-      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
-      column-gap: var(--space-2xl);
-    }
-
-    .work-item p {
-      max-width: 48ch;
+      max-width: 56rem;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
     }
 
     .featured h2 {

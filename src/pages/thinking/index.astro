@@ -46,37 +46,42 @@ const formatDate = (date: Date) =>
 
   .essay-header {
     padding: var(--space-3xl) 0 var(--space-xl);
-  }
-
-  .essay-header h1 {
-    max-width: 18ch;
+    max-width: 42rem;
   }
 
   .essay-list {
     margin-top: var(--space-xl);
+    max-width: 42rem;
     border-top: 1px solid var(--color-border);
   }
 
   .essay-row {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: baseline;
-    gap: var(--space-lg);
+    gap: var(--space-md);
     padding: var(--space-lg) 0;
     border-bottom: 1px solid var(--color-border);
     transition: color var(--transition-slow);
   }
 
   .essay-row span:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
     font-size: clamp(1.25rem, 2vw, 1.75rem);
     line-height: 1.25;
+  }
+
+  .essay-row .mono {
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
 
   .essay-list p {
     margin-top: calc(var(--space-sm) * -1);
     margin-bottom: var(--space-lg);
     color: var(--color-text-secondary);
-    max-width: 62ch;
+    max-width: 48ch;
   }
 
   @media (max-width: 760px) {

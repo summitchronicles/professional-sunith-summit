@@ -46,15 +46,24 @@ const published = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric'
 </BaseLayout>
 
 <style>
+  /* Wide shell for alignment with site chrome; reading column stays measured and centred. */
   .essay {
     max-width: var(--content-width);
     margin: 0 auto;
     padding: 0 var(--content-padding) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .essay-header,
+  .essay-body {
+    width: 100%;
+    max-width: var(--measure);
   }
 
   .essay-header {
     padding: var(--space-3xl) 0 var(--space-xl);
-    max-width: min(48rem, 100%);
   }
 
   .back-link {
@@ -80,13 +89,11 @@ const published = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric'
     font-size: 1.2rem;
   }
 
-  .essay-body {
-    max-width: var(--measure);
-  }
-
   .essay :global(.newsletter) {
-    margin-left: 0;
-    margin-right: 0;
+    width: 100%;
+    max-width: var(--measure);
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .essay-body :global(p) {

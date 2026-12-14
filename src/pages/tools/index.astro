@@ -45,11 +45,12 @@ const description =
     color: var(--color-text-secondary);
     font-size: 1.25rem;
     line-height: 1.4;
-    max-width: 48ch;
+    max-width: 42rem;
   }
 
   .tool-link {
     display: block;
+    max-width: 42rem;
     padding: var(--space-lg) 0;
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
@@ -73,7 +74,6 @@ const description =
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     line-height: 1.15;
     margin-bottom: var(--space-sm);
-    max-width: 28ch;
   }
 
   .tool-copy {
@@ -81,30 +81,5 @@ const description =
     color: var(--color-text-secondary);
     font-size: 1.05rem;
     line-height: 1.55;
-    max-width: 58ch;
-  }
-
-  @media (min-width: 1280px) {
-    .tool-link {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      column-gap: var(--space-xl);
-      row-gap: var(--space-sm);
-      align-items: end;
-      padding: var(--space-xl) 0;
-    }
-
-    .tool-meta {
-      grid-column: 1 / -1;
-    }
-
-    .tool-title {
-      margin-bottom: 0;
-      max-width: none;
-    }
-
-    .tool-copy {
-      max-width: none;
-    }
   }
 </style>
