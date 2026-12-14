@@ -658,6 +658,11 @@ const formatDate = (date: Date) =>
   }
 
   @media (min-width: 1280px) {
+    /* Fixed columns so pillar descriptions share one x start (number | title | body). */
+    .focus-row {
+      grid-template-columns: 56px 280px 1fr;
+    }
+
     .focus-row h3,
     .work-item > .mono {
       white-space: nowrap;
