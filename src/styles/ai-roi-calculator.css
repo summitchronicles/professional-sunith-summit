@@ -1071,10 +1071,23 @@
 }
 
 @media (min-width: 1100px) {
+  /* Wide shell; every step shares one centred column (title, stepper, panels). */
   .roi-calc .wrap {
     max-width: var(--content-width);
     padding-left: var(--content-padding);
     padding-right: var(--content-padding);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .roi-calc .wrap > .topbar,
+  .roi-calc .wrap > header,
+  .roi-calc .wrap > .stepper,
+  .roi-calc .wrap > .panel,
+  .roi-calc .wrap > .roi-disclaimer {
+    width: 100%;
+    max-width: 62rem;
   }
 
   .roi-calc .roi-title {
@@ -1111,14 +1124,7 @@
   }
 
   .roi-calc .q {
-    max-width: 52rem;
-  }
-
-  /* Step 3: one centred column so compare, bars, gap, verdict and drawer share edges. */
-  .roi-calc #p3 {
-    max-width: 62rem;
-    margin-left: auto;
-    margin-right: auto;
+    max-width: none;
   }
 
   .roi-calc #p3 .compare {
@@ -1128,15 +1134,5 @@
 
   .roi-calc #p3 .hcol + .hcol {
     padding-left: 1.25rem;
-  }
-
-  .roi-calc #p3 .bars,
-  .roi-calc #p3 .gap,
-  .roi-calc #p3 .verdict,
-  .roi-calc #p3 .drawerbtn,
-  .roi-calc #p3 .drawer,
-  .roi-calc #p3 .actions {
-    max-width: none;
-    width: 100%;
   }
 }

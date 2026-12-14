@@ -187,26 +187,50 @@ test.describe('responsive layout', () => {
     expect(layout!.wrapWidth).toBeGreaterThan(1000);
   });
 
-  test('calculator step 3 keeps compare figures close inside a shared column', async ({ page }) => {
+  test('calculator chrome and panels share one centred column', async ({ page }) => {
     await page.setViewportSize({ width: 1920, height: 900 });
     await page.goto('/tools/ai-roi-calculator/', { waitUntil: 'networkidle' });
+
+    const step1 = await page.evaluate(() => {
+      const title = document.querySelector('.roi-title') as HTMLElement | null;
+      const stepper = document.querySelector('.stepper') as HTMLElement | null;
+      const panel = document.querySelector('#p1') as HTMLElement | null;
+      if (!title || !stepper || !panel) return null;
+      const t = title.getBoundingClientRect();
+      const s = stepper.getBoundingClientRect();
+      const p = panel.getBoundingClientRect();
+      return {
+        titleLeft: Math.round(t.left),
+        stepperLeft: Math.round(s.left),
+        panelLeft: Math.round(p.left),
+        panelWidth: Math.round(p.width),
+      };
+    });
+    expect(step1).not.toBeNull();
+    expect(Math.abs(step1!.titleLeft - step1!.panelLeft)).toBeLessThan(4);
+    expect(Math.abs(step1!.stepperLeft - step1!.panelLeft)).toBeLessThan(4);
+    expect(step1!.panelWidth).toBeLessThanOrEqual(62 * 16 + 8);
+
     await page.locator('#to2').click();
     await page.locator('#to3').click();
 
     const layout = await page.evaluate(() => {
       const panel = document.querySelector('#p3') as HTMLElement | null;
+      const title = document.querySelector('.roi-title') as HTMLElement | null;
       const cols = Array.from(document.querySelectorAll('#p3 .hcol')) as HTMLElement[];
       const bars = document.querySelector('#p3 .bars') as HTMLElement | null;
       const drawerBtn = document.querySelector('#p3 .drawerbtn') as HTMLElement | null;
-      if (!panel || cols.length < 2 || !bars || !drawerBtn) return null;
+      if (!panel || !title || cols.length < 2 || !bars || !drawerBtn) return null;
       const left = cols[0].getBoundingClientRect();
       const right = cols[1].getBoundingClientRect();
       const panelBox = panel.getBoundingClientRect();
+      const titleBox = title.getBoundingClientRect();
       const barsBox = bars.getBoundingClientRect();
       const drawerBox = drawerBtn.getBoundingClientRect();
       return {
         panelWidth: panelBox.width,
         gapBetweenFigures: Math.round(right.left - left.right),
+        titleAligns: Math.abs(titleBox.left - panelBox.left) < 4,
         barsAlignsLeft: Math.abs(barsBox.left - panelBox.left) < 2,
         drawerAlignsLeft: Math.abs(drawerBox.left - panelBox.left) < 2,
         drawerAlignsRight: Math.abs(drawerBox.right - panelBox.right) < 2,
@@ -217,6 +241,7 @@ test.describe('responsive layout', () => {
     expect(layout!.panelWidth, 'step 3 panel should stay around 60-64rem').toBeLessThanOrEqual(64 * 16 + 8);
     expect(layout!.panelWidth).toBeGreaterThan(40 * 16);
     expect(layout!.gapBetweenFigures, 'figures should sit close together').toBeLessThan(80);
+    expect(layout!.titleAligns).toBeTruthy();
     expect(layout!.barsAlignsLeft).toBeTruthy();
     expect(layout!.drawerAlignsLeft).toBeTruthy();
     expect(layout!.drawerAlignsRight).toBeTruthy();
@@ -229,60 +254,101 @@ test.describe('responsive layout', () => {
     await page.waitForTimeout(80);
 
     const stats = await page.evaluate(() => {
-      const root = document.querySelector('.essay-body') || document.querySelector('.prose');
-      if (!root) return { avg: 999, samples: 0, measure: '' };
+      function renderedFullLineLengths(el: HTMLElement): number[] {
+        const text = (el.innerText || '').replace(/\s+/g, ' ').trim();
+        if (text.length < 100) return [];
+        const cs = getComputedStyle(el);
+        const width = el.getBoundingClientRect().width;
+        const mirror = document.createElement('div');
+        mirror.setAttribute('aria-hidden', 'true');
+        mirror.style.cssText = [
+          'position:absolute',
+          'visibility:hidden',
+          'left:-99999px',
+          'top:0',
+          `width:${width}px`,
+          `font:${cs.font}`,
+          `letter-spacing:${cs.letterSpacing}`,
+          `word-spacing:${cs.wordSpacing}`,
+          `line-height:${cs.lineHeight}`,
+          'white-space:normal',
+          'padding:0',
+          'border:0',
+          'margin:0',
+        ].join(';');
+        document.body.appendChild(mirror);
+        mirror.textContent = 'Mg';
+        const oneLine = mirror.getBoundingClientRect().height || 1;
+        const words = text.split(' ');
+        const lines: string[] = [];
+        let current = '';
+        for (const word of words) {
+          const trial = current ? `${current} ${word}` : word;
+          mirror.textContent = trial;
+          if (mirror.getBoundingClientRect().height > oneLine * 1.4 && current) {
+            lines.push(current);
+            current = word;
+          } else {
+            current = trial;
+          }
+        }
+        if (current) lines.push(current);
+        mirror.remove();
+        if (lines.length < 2) return [];
+        // Full lines only: drop the final short wrap.
+        return lines.slice(0, -1).map((l) => l.length);
+      }
+
+      const root = document.querySelector('.essay-body') as HTMLElement | null;
+      if (!root) return { avg: 999, samples: 0, textWidth: 0 };
       const paras = Array.from(root.querySelectorAll('p')) as HTMLElement[];
       const lengths: number[] = [];
+      let textWidth = 0;
       for (const p of paras) {
         const text = (p.innerText || '').replace(/\s+/g, ' ').trim();
-        if (text.length < 80) continue;
-        const width = p.getBoundingClientRect().width;
-        if (width < 40) continue;
-        const probe = document.createElement('span');
-        probe.style.cssText =
-          'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit;';
-        probe.textContent = 'abcdefghijklmnopqrstuvwxyz0123456789';
-        p.appendChild(probe);
-        const charWidth = probe.getBoundingClientRect().width / 36;
-        probe.remove();
-        if (!charWidth) continue;
-        const charsPerLine = width / charWidth;
-        lengths.push(charsPerLine);
+        if (text.length < 100) continue;
+        textWidth = Math.max(textWidth, p.getBoundingClientRect().width);
+        lengths.push(...renderedFullLineLengths(p));
       }
-      const avg = lengths.length
-        ? lengths.reduce((a, b) => a + b, 0) / lengths.length
-        : 999;
+      const full = lengths.filter((n) => n >= 40);
+      const avg = full.length ? full.reduce((a, b) => a + b, 0) / full.length : 999;
       return {
         avg,
-        samples: lengths.length,
+        samples: full.length,
+        textWidth: Math.round(textWidth),
         measure: getComputedStyle(document.documentElement).getPropertyValue('--measure').trim(),
       };
     });
 
     expect(stats.measure).toBe('62ch');
-    expect(stats.samples, 'expected several full essay paragraphs').toBeGreaterThan(2);
+    expect(stats.textWidth, `text width should match main (~506px), got ${stats.textWidth}`).toBeGreaterThan(480);
+    expect(stats.textWidth, `text width should match main (~506px), got ${stats.textWidth}`).toBeLessThan(530);
+    expect(stats.samples, 'expected several rendered full essay lines').toBeGreaterThan(5);
     expect(stats.avg, `avg full-line chars was ${stats.avg}`).toBeLessThanOrEqual(75);
   });
 
-  test('essay reading column is centred in the wide shell at 1920', async ({ page }) => {
+  test('essay reading column is centred and uses main effective measure at 1920', async ({ page }) => {
     await page.setViewportSize({ width: 1920, height: 900 });
     await page.goto('/thinking/gcc-decision-rights/', { waitUntil: 'networkidle' });
 
     const box = await page.evaluate(() => {
       const shell = document.querySelector('.essay') as HTMLElement | null;
+      const reading = document.querySelector('.essay-reading') as HTMLElement | null;
       const body = document.querySelector('.essay-body') as HTMLElement | null;
-      if (!shell || !body) return null;
+      if (!shell || !reading || !body) return null;
       const s = shell.getBoundingClientRect();
+      const r = reading.getBoundingClientRect();
       const b = body.getBoundingClientRect();
       return {
         shellCenter: (s.left + s.right) / 2,
-        bodyCenter: (b.left + b.right) / 2,
+        readingCenter: (r.left + r.right) / 2,
         bodyWidth: b.width,
       };
     });
 
     expect(box).not.toBeNull();
-    expect(Math.abs(box!.shellCenter - box!.bodyCenter), 'essay body should be centred in shell').toBeLessThan(4);
-    expect(box!.bodyWidth).toBeLessThan(720);
+    expect(Math.abs(box!.shellCenter - box!.readingCenter), 'reading column should be centred').toBeLessThan(4);
+    expect(box!.bodyWidth).toBeGreaterThan(480);
+    expect(box!.bodyWidth).toBeLessThan(530);
   });
 });

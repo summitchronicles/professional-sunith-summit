@@ -15,23 +15,25 @@ const formatDate = (date: Date) =>
 
 <BaseLayout title="Thinking" description="Thinking">
   <article class="essay">
-    <header class="essay-header">
-      <h1 class="reveal">Thinking</h1>
-    </header>
+    <div class="essay-rail">
+      <header class="essay-header">
+        <h1 class="reveal">Thinking</h1>
+      </header>
 
-    {thoughts.length > 0 && (
-      <div class="essay-list">
-        {thoughts.map((entry) => (
-          <>
-            <a class="essay-row reveal" href={contentHref('thinking', entry.id)}>
-              <span>{entry.data.title}</span>
-              <span class="mono">{formatDate(entry.data.publishDate)}</span>
-            </a>
-            {entry.data.summary && <p class="reveal">{entry.data.summary}</p>}
-          </>
-        ))}
-      </div>
-    )}
+      {thoughts.length > 0 && (
+        <div class="essay-list">
+          {thoughts.map((entry) => (
+            <>
+              <a class="essay-row reveal" href={contentHref('thinking', entry.id)}>
+                <span class="essay-title">{entry.data.title}</span>
+                <span class="mono essay-date">{formatDate(entry.data.publishDate)}</span>
+              </a>
+              {entry.data.summary && <p class="reveal">{entry.data.summary}</p>}
+            </>
+          ))}
+        </div>
+      )}
+    </div>
   </article>
 
   <ScrollReveal />
@@ -42,37 +44,43 @@ const formatDate = (date: Date) =>
     max-width: var(--content-width);
     margin: 0 auto;
     padding: 0 var(--content-padding) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .essay-rail {
+    width: 100%;
+    max-width: 42rem;
   }
 
   .essay-header {
     padding: var(--space-3xl) 0 var(--space-xl);
-    max-width: 42rem;
   }
 
   .essay-list {
     margin-top: var(--space-xl);
-    max-width: 42rem;
     border-top: 1px solid var(--color-border);
   }
 
   .essay-row {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-start;
     align-items: baseline;
-    gap: var(--space-md);
+    gap: 0.65rem 0.85rem;
     padding: var(--space-lg) 0;
     border-bottom: 1px solid var(--color-border);
     transition: color var(--transition-slow);
   }
 
-  .essay-row span:first-child {
-    flex: 1 1 auto;
-    min-width: 0;
+  .essay-title {
+    flex: 0 1 auto;
     font-size: clamp(1.25rem, 2vw, 1.75rem);
     line-height: 1.25;
   }
 
-  .essay-row .mono {
+  .essay-date {
     flex: 0 0 auto;
     white-space: nowrap;
   }

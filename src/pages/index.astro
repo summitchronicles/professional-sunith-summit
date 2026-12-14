@@ -402,6 +402,18 @@ const formatDate = (date: Date) =>
     scroll-margin-top: var(--space-lg);
   }
 
+  /* One shared left-aligned rail for section chrome and lists. */
+  .section-label,
+  .focus-intro,
+  .work-heading,
+  .focus-list,
+  .work-list,
+  .essay-list,
+  .featured,
+  .contact-inner {
+    max-width: var(--home-rail);
+  }
+
   .section-label {
     display: flex;
     align-items: center;
@@ -437,14 +449,14 @@ const formatDate = (date: Date) =>
   }
 
   .focus-list {
-    max-width: 52rem;
     border-top: 1px solid var(--color-border);
   }
 
   .focus-row {
     display: grid;
-    grid-template-columns: 3rem minmax(0, 12rem) minmax(0, 1fr);
-    gap: var(--space-md) var(--space-lg);
+    grid-template-columns: 3rem max-content minmax(0, 1fr);
+    column-gap: var(--space-lg);
+    row-gap: var(--space-sm);
     align-items: baseline;
     padding: var(--space-lg) 0;
     border-bottom: 1px solid var(--color-border);
@@ -463,13 +475,12 @@ const formatDate = (date: Date) =>
   }
 
   .work-list {
-    max-width: 56rem;
     border-top: 1px solid var(--color-border);
   }
 
   .work-item {
     display: grid;
-    grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
+    grid-template-columns: max-content minmax(0, 1fr);
     gap: var(--space-md) var(--space-xl);
     padding: var(--space-lg) 0;
     border-bottom: 1px solid var(--color-border);
@@ -505,7 +516,6 @@ const formatDate = (date: Date) =>
 
   .featured {
     display: block;
-    max-width: min(64rem, 100%);
   }
 
   .featured-meta {
@@ -540,11 +550,23 @@ const formatDate = (date: Date) =>
 
   .essay-row {
     display: flex;
-    justify-content: space-between;
-    gap: var(--space-lg);
+    justify-content: flex-start;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.75rem var(--space-md);
     padding: var(--space-lg) 0;
     border-bottom: 1px solid var(--color-border);
     transition: color var(--transition-slow);
+  }
+
+  .essay-row span:first-child {
+    flex: 0 1 auto;
+    max-width: 36rem;
+  }
+
+  .essay-row .mono {
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
 
   .expedition-card {
@@ -635,14 +657,14 @@ const formatDate = (date: Date) =>
     color: var(--color-accent);
   }
 
-  @media (min-width: 1440px) {
-    .focus-intro,
-    .work-heading {
-      max-width: 56rem;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: var(--space-xl);
+  @media (min-width: 1280px) {
+    .focus-row h3,
+    .work-item > .mono {
+      white-space: nowrap;
     }
+  }
 
+  @media (min-width: 1440px) {
     .featured h2 {
       max-width: 18ch;
     }
@@ -708,6 +730,10 @@ const formatDate = (date: Date) =>
       gap: var(--space-sm) var(--space-md);
     }
 
+    .focus-row h3 {
+      white-space: normal;
+    }
+
     .focus-row p {
       grid-column: 2;
     }
@@ -718,6 +744,7 @@ const formatDate = (date: Date) =>
 
     .work-item > .mono {
       grid-row: auto;
+      white-space: normal;
     }
 
     .featured h2 {

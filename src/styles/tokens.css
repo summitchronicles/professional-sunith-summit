@@ -23,12 +23,18 @@
   --space-3xl: 12rem;
 
   /* Layout
-     --measure keeps long-form prose readable (~65–75 characters).
-     --content-width grows with the viewport so chrome, indexes,
-     and multi-column surfaces use desktop/widescreen space. */
+     --measure is the reading-column outer box (same as main).
+     Horizontal padding of --space-lg on each side is included in
+     that box (border-box), so text runs ~62ch - 4rem ≈ 506px.
+     --reading-width is that effective text measure for children
+     that do not carry the padding themselves.
+     --content-width grows with the viewport for chrome / indexes. */
   --measure: 62ch;
+  --reading-inset: var(--space-lg);
+  --reading-width: calc(var(--measure) - 2 * var(--reading-inset));
   --content-padding: var(--space-lg);
   --content-width: 68rem;
+  --home-rail: 58rem;
 
   /* Motion — slow, purposeful */
   --transition-slow: 500ms cubic-bezier(0.16, 1, 0.3, 1);
