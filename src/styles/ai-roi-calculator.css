@@ -35,7 +35,7 @@
 }
 
 .roi-calc .wrap {
-  max-width: 760px;
+  max-width: min(760px, 100%);
   margin: 0 auto;
   padding: 28px 24px 64px;
 }
@@ -1049,5 +1049,90 @@
 
   .roi-calc .drawer {
     padding: 16px 16px 14px;
+  }
+}
+
+/* Desktop / widescreen: widen shell and use multi-column scenario cards.
+   Placed after base .scn rules so display:grid wins the cascade. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .roi-calc .wrap {
+    max-width: 920px;
+  }
+
+  .roi-calc .scn {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .roi-calc .scn .scard:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1100px) {
+  /* Wide shell; every step shares one centred column (title, stepper, panels). */
+  .roi-calc .wrap {
+    max-width: var(--content-width);
+    padding-left: var(--content-padding);
+    padding-right: var(--content-padding);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .roi-calc .wrap > .topbar,
+  .roi-calc .wrap > header,
+  .roi-calc .wrap > .stepper,
+  .roi-calc .wrap > .panel,
+  .roi-calc .wrap > .roi-disclaimer {
+    width: 100%;
+    max-width: 62rem;
+  }
+
+  .roi-calc .roi-title {
+    max-width: 18ch;
+  }
+
+  .roi-calc .sub {
+    max-width: 42rem;
+  }
+
+  .roi-calc .scn {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .roi-calc .scard {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .roi-calc .sline {
+    flex: 1;
+  }
+
+  .roi-calc .panel h2 {
+    max-width: 22ch;
+  }
+
+  .roi-calc .lead {
+    max-width: 48rem;
+  }
+
+  .roi-calc .q {
+    max-width: none;
+  }
+
+  .roi-calc #p3 .compare {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 0 1.25rem;
+  }
+
+  .roi-calc #p3 .hcol + .hcol {
+    padding-left: 1.25rem;
   }
 }

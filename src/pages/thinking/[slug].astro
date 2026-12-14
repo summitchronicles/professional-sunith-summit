@@ -29,27 +29,49 @@ const published = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric'
   ogType="article"
 >
   <article class="essay">
-    <header class="essay-header">
-      <a href="/#thinking" class="back-link mono reveal">&larr; Thinking</a>
-      <span class="mono reveal">{published} / {readingTime} min read</span>
-      <h1 class="reveal">{title}</h1>
-      {subtitle && <p class="essay-subtitle reveal">{subtitle}</p>}
-    </header>
+    <div class="essay-reading">
+      <header class="essay-header">
+        <a href="/#thinking" class="back-link mono reveal">&larr; Thinking</a>
+        <span class="mono reveal">{published} / {readingTime} min read</span>
+        <h1 class="reveal">{title}</h1>
+        {subtitle && <p class="essay-subtitle reveal">{subtitle}</p>}
+      </header>
 
-    <div class="essay-body prose reveal">
-      <Content />
+      <div class="essay-body prose reveal">
+        <Content />
+      </div>
+      <NewsletterBlock />
     </div>
-    <NewsletterBlock />
   </article>
 
   <ScrollReveal />
 </BaseLayout>
 
 <style>
+  /* Wide shell under site chrome; reading column matches main's measure+padding box. */
   .essay {
-    max-width: var(--measure);
+    max-width: var(--content-width);
     margin: 0 auto;
-    padding: 0 var(--content-padding);
+    padding: 0 var(--content-padding) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .essay-reading {
+    width: 100%;
+    max-width: var(--measure);
+    box-sizing: border-box;
+    padding-left: var(--reading-inset);
+    padding-right: var(--reading-inset);
+  }
+
+  /* Avoid double horizontal inset on small screens (shell already has content-padding). */
+  @media (max-width: 760px) {
+    .essay-reading {
+      padding-left: 0;
+      padding-right: 0;
+    }
   }
 
   .essay-header {
@@ -80,7 +102,19 @@ const published = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric'
   }
 
   .essay-body {
-    max-width: var(--measure);
+    max-width: none;
+  }
+
+  .essay-reading :global(.newsletter) {
+    max-width: none;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .essay-body :global(a) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .essay-body :global(p) {

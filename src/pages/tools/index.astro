@@ -27,7 +27,7 @@ const description =
 
 <style>
   .tools {
-    max-width: 42rem;
+    max-width: var(--content-width);
     margin: 0 auto;
     padding: var(--space-xl) var(--content-padding) var(--space-2xl);
   }
@@ -45,10 +45,12 @@ const description =
     color: var(--color-text-secondary);
     font-size: 1.25rem;
     line-height: 1.4;
+    max-width: 42rem;
   }
 
   .tool-link {
     display: block;
+    max-width: 42rem;
     padding: var(--space-lg) 0;
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
@@ -69,7 +71,7 @@ const description =
 
   .tool-title {
     display: block;
-    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
     line-height: 1.15;
     margin-bottom: var(--space-sm);
   }

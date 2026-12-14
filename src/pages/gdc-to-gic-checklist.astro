@@ -65,6 +65,7 @@ const ogImageAlt = 'Sunith Kumar Kokku, engineering leadership and AI delivery';
     <Header />
     <main class="has-header">
       <article class="essay">
+        <div class="essay-reading">
         <div class="essay-body prose">
           <h1 class="reveal">From delivery centre to innovation centre</h1>
 
@@ -126,6 +127,7 @@ const ogImageAlt = 'Sunith Kumar Kokku, engineering leadership and AI delivery';
             If you are working through this transition, I'm open to consulting conversations.
           </p>
         </div>
+        </div>
       </article>
       <ScrollReveal />
     </main>
@@ -138,14 +140,39 @@ const ogImageAlt = 'Sunith Kumar Kokku, engineering leadership and AI delivery';
     padding-top: 4rem; /* Clear fixed header */
   }
 
+  /* Wide shell under the site header; checklist reading column matches main measure+padding. */
   .essay {
-    max-width: var(--measure);
+    max-width: var(--content-width);
     margin: 0 auto;
-    padding: 0 var(--content-padding);
+    padding: 0 var(--content-padding) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .essay-reading {
+    width: 100%;
+    max-width: var(--measure);
+    box-sizing: border-box;
+    padding-left: var(--reading-inset);
+    padding-right: var(--reading-inset);
+  }
+
+  @media (max-width: 760px) {
+    .essay-reading {
+      padding-left: 0;
+      padding-right: 0;
+    }
   }
 
   .essay-body {
-    max-width: var(--measure);
+    width: 100%;
+    max-width: none;
+  }
+
+  .essay-body :global(a) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .checklist {
