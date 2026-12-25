@@ -3,25 +3,36 @@ import BaseLayout from '../../components/layout/BaseLayout.astro';
 
 const title = 'Tools';
 const description =
-  'Practical tools from Sunith Kumar Kokku, starting with the Build 01 AI ROI and payback calculator.';
+  'Practical tools from Sunith Kumar Kokku, including the Build 01 AI ROI calculator and the Build 02 DPDP Act Q&A retrieval build.';
 ---
 
 <BaseLayout title={title} description={description}>
   <section class="tools">
-    <p class="mono tools-kicker">Build 01 · Useful AI</p>
+    <p class="mono tools-kicker">Builds · Useful AI</p>
     <h1>Tools</h1>
     <p class="tools-lead">
-      Small utilities for leaders who need to pressure-test a case before budget review.
+      Small builds for pressure-testing a case, and for checking whether a Q&amp;A system finds the
+      right source.
     </p>
 
-    <a class="tool-link" href="/tools/ai-roi-calculator/">
-      <span class="tool-meta mono">Calculator · EXAMPLE NUMBERS</span>
-      <span class="tool-title">Will your AI pitch survive the CFO?</span>
-      <span class="tool-copy">
-        A 3-step guided ROI and payback calculator that shows the gap between a slide deck and what
-        Finance actually counts as cash.
-      </span>
-    </a>
+    <div class="tool-list">
+      <a class="tool-link" href="/tools/ai-roi-calculator/">
+        <span class="tool-meta mono">Build 01 · Calculator · EXAMPLE NUMBERS</span>
+        <span class="tool-title">Will your AI pitch survive the CFO?</span>
+        <span class="tool-copy">
+          A 3-step guided ROI and payback calculator that shows the gap between a slide deck and what
+          Finance actually counts as cash.
+        </span>
+      </a>
+      <a class="tool-link" href="/tools/dpdp-act-qa/">
+        <span class="tool-meta mono">Build 02 · Q&amp;A · RETRIEVAL ONLY</span>
+        <span class="tool-title">DPDP Act Q&amp;A (RAG v1)</span>
+        <span class="tool-copy">
+          A local retrieval build over India's DPDP Act 2023 and Rules 2025 that finds the right legal
+          section, cites it, and scores rank accuracy on 20 questions.
+        </span>
+      </a>
+    </div>
   </section>
 </BaseLayout>
 
@@ -48,11 +59,15 @@ const description =
     max-width: 42rem;
   }
 
+  .tool-list {
+    max-width: 42rem;
+    border-top: 1px solid var(--color-border);
+  }
+
   .tool-link {
     display: block;
     max-width: 42rem;
     padding: var(--space-lg) 0;
-    border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
     text-decoration: none;
     color: inherit;

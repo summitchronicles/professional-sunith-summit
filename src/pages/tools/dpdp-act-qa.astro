@@ -1,0 +1,251 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import '../../styles/dpdp-act-qa.css';
+
+const title = 'DPDP Act Q&A (RAG v1)';
+const description =
+  'Local Q&A over India\'s DPDP Act 2023 and Rules 2025. Hybrid search returned the right legal section as its #1 result on 15 of 20 questions, in 5.9 ms at ₹0 API cost. Build 02 by Sunith Kumar Kokku.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="dpdp-rag" id="dpdp-rag">
+    <div class="wrap">
+      <a class="back-link" href="/tools/">&larr; Tools</a>
+      <div class="topbar">
+        <p class="kicker">Build 02 · Useful AI</p>
+        <span class="tag">RETRIEVAL ONLY</span>
+      </div>
+
+      <header>
+        <h1 class="rag-title">DPDP Act Q&amp;A (RAG v1)</h1>
+        <p class="sub">Find the right section, cite it, measure it.</p>
+      </header>
+
+      <p class="status">
+        Status: public text only (India's DPDP Act 2023 and DPDP Rules 2025). Local, free, no API.
+        Extractive answers: no LLM generation yet. Not legal advice.
+      </p>
+      <p class="idea">
+        The one idea: a Q&amp;A tool is only as good as the test you wrote before you built it. So the
+        question set comes first, then the retriever, then the score.
+      </p>
+
+      <div class="build-body">
+        <h2>In my own words</h2>
+        <p>
+          I built a local Q&amp;A tool over India's DPDP Act 2023 and Rules 2025 to test search quality before adding an LLM. The first lesson was that vague questions break evals: once each question named who, what data, and what happened, hybrid search (keyword plus local embeddings) returned the right legal section as its #1 result on 15 of 20 questions and within its first 5 results on all 20, in 5.9 ms at ₹0 API cost. That closed the wording gaps where keyword search missed ("cloud provider" vs "Data Processor"). For v1, I kept answers strictly verbatim with section citations so the system cannot invent law; LLM-written answers and answer-level grading come next in Build 03.
+        </p>
+
+        <h2>Pipeline</h2>
+        <ol class="pipeline">
+          <li>
+            <span class="n">01</span>
+            <span class="t">Ingest</span>
+            <span class="d">2 official PDFs</span>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <span class="t">Chunk</span>
+            <span class="d">By section / sub-section; keep s.8(6) etc. as metadata</span>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <span class="t">Retrieve</span>
+            <span class="d">BM25 baseline + local embeddings + hybrid</span>
+          </li>
+          <li>
+            <span class="n">04</span>
+            <span class="t">Answer + cite</span>
+            <span class="d">v1: verbatim passages</span>
+          </li>
+          <li>
+            <span class="n">05</span>
+            <span class="t">Eval</span>
+            <span class="d">Rank accuracy on 20 final questions</span>
+          </li>
+          <li>
+            <span class="n">06</span>
+            <span class="t">Fix</span>
+            <span class="d">Fix chunking / retrieval, then return to chunking</span>
+          </li>
+        </ol>
+        <p class="pipeline-note">The eval loop returns to chunking when a question misses.</p>
+
+        <h2>What is in the corpus</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Version</th>
+                <th>Chunks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DPDP Act, 2023</td>
+                <td>No. 22 of 2023, Gazette 11 Aug 2023</td>
+                <td>164 (every section 1 to 44, definitions split by clause, penalty Schedule by row)</td>
+              </tr>
+              <tr>
+                <td>DPDP Rules, 2025 (English)</td>
+                <td>G.S.R. 846(E), 13 Nov 2025</td>
+                <td>107 (rules 1 to 23 by sub-rule, Schedules by item)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Official MeitY PDFs, fetched on Mon 14 Dec 2026:</p>
+        <ul>
+          <li>
+            <a href="https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf"
+              >DPDP Act, 2023 (PDF)</a
+            >: Gazette of India, 11 Aug 2023, Act No. 22 of 2023. sha256
+            <span class="hash">4deb23981d3010c8225a2ff6149e7243dc2268455b299e283afebdd7b72a7d15</span>
+          </li>
+          <li>
+            <a href="https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+              >DPDP Rules, 2025 (PDF)</a
+            >: G.S.R. 846(E), 13 Nov 2025. English pages only. sha256
+            <span class="hash">eabc7d05e013144615d78ddc0e8b9c9aac1920e814f4fad38ce6560951f5aa08</span>
+          </li>
+          <li>
+            <a
+              href="https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa"
+              >MeitY listing for the DPDP Rules, 2025</a
+            >
+          </li>
+        </ul>
+        <p>No amendments, FAQs, draft rules, or secondary commentary. Only the two official gazette texts above.</p>
+
+        <h2>Final retrieval evaluation (20 Dec 2026)</h2>
+        <p>20 final questions, approved on 20 Dec 2026.</p>
+        <div class="eval-block">
+          <div class="eval-defs">
+            <p>How to read the columns:</p>
+            <ul>
+              <li>
+                <strong>#1 result (top-1):</strong> the very first section returned is the right legal section.
+              </li>
+              <li>
+                <strong>First 3 results (top-3):</strong> the right section appears anywhere in the first 3 results.
+              </li>
+              <li>
+                <strong>First 5 results (top-5):</strong> the right section appears anywhere in the first 5 results.
+              </li>
+            </ul>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mode</th>
+                  <th>#1 result (top-1)</th>
+                  <th>First 3 (top-3)</th>
+                  <th>First 5 (top-5)</th>
+                  <th>Mean time / Q</th>
+                  <th>API cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Mode">Keyword (BM25)</td>
+                  <td data-label="#1 result (top-1)">14/20 (70%)</td>
+                  <td data-label="First 3 (top-3)">16/20 (80%)</td>
+                  <td data-label="First 5 (top-5)">18/20 (90%)</td>
+                  <td data-label="Mean time / Q">0.3 ms</td>
+                  <td data-label="API cost">₹0</td>
+                </tr>
+                <tr>
+                  <td data-label="Mode">Meaning (Dense, bge-small)</td>
+                  <td data-label="#1 result (top-1)">13/20 (65%)</td>
+                  <td data-label="First 3 (top-3)">17/20 (85%)</td>
+                  <td data-label="First 5 (top-5)">20/20 (100%)</td>
+                  <td data-label="Mean time / Q">5.4 ms</td>
+                  <td data-label="API cost">₹0</td>
+                </tr>
+                <tr>
+                  <td data-label="Mode">Hybrid (BM25 + Dense, RRF)</td>
+                  <td data-label="#1 result (top-1)">15/20 (75%)</td>
+                  <td data-label="First 3 (top-3)">18/20 (90%)</td>
+                  <td data-label="First 5 (top-5)">20/20 (100%)</td>
+                  <td data-label="Mean time / Q">5.9 ms</td>
+                  <td data-label="API cost">₹0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p>Honest reading:</p>
+        <ul>
+          <li>
+            Keyword search missed 2 questions in its first 5 results (<code>q07</code> and
+            <code>q20</code>) where plain English diverged from statutory phrasing (for example, "cloud
+            provider" vs "Data Processor"). Mixing local embeddings fixed both.
+          </li>
+          <li>
+            With 20 questions, each question is worth 5 percentage points; this is a small starter
+            benchmark, not a statistical proof.
+          </li>
+          <li>
+            This scores retrieval only (whether an expected section landed in the top k). Because v1
+            quotes retrieved passages verbatim, it cannot invent law; LLM-written answers and
+            answer-level grading come in Build 03.
+          </li>
+          <li>Not legal advice.</li>
+        </ul>
+
+        <h2>Design choices and trade-offs</h2>
+        <ul>
+          <li>
+            <strong>Chunk by legal unit, not by token count.</strong> A citation like "s.8(6)" only works
+            if the chunk is sub-section 8(6). Cost: chunk sizes vary (53 to about 5,700 characters;
+            tables are largest).
+          </li>
+          <li>
+            <strong>BM25 baseline first.</strong> Fast (0.3 ms) and debuggable by reading matching terms.
+            Hybrid search adds about 5.6 ms on CPU and closes wording gaps.
+          </li>
+          <li>
+            <strong>Extractive, not generative, in v1.</strong> Returning verbatim passages with section
+            citations guarantees zero invented law while validating retrieval first.
+          </li>
+          <li>
+            <strong>Local, free embeddings</strong> (<code>BAAI/bge-small-en-v1.5</code> via
+            fastembed/ONNX) with ₹0 API cost and no GPU.
+          </li>
+          <li>
+            <strong>English text only for the Rules.</strong> The Hindi half of the gazette uses a legacy
+            font that does not extract cleanly.
+          </li>
+        </ul>
+
+        <h2>Known limitations (v1)</h2>
+        <ul>
+          <li>
+            Table Schedules (Rules Third, Fourth, Seventh) are whole-schedule chunks in layout text, not
+            row by row.
+          </li>
+          <li>
+            Act and Rules have different commencement dates; this build does not model which provisions
+            are in force on a given date. Not legal advice.
+          </li>
+          <li>Long sub-sections include their illustrations in the same chunk (e.g. s.8(7)).</li>
+        </ul>
+
+        <h2>Next steps</h2>
+        <ul>
+          <li>
+            <strong>Build 03 (Eval harness):</strong> add rank-position scoring (MRR), confidence ranges,
+            a held-out test slice, and LLM-generated answers with faithfulness/citation checks and "I
+            don't know" refusals.
+          </li>
+        </ul>
+      </div>
+
+      <div class="rag-disclaimer">
+        <span>PUBLIC GOVERNMENT TEXT ONLY · RETRIEVAL EVALUATION · NOT LEGAL ADVICE</span>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
