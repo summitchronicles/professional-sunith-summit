@@ -14,6 +14,7 @@ const MAIN_ROUTES = [
   '/tools/ai-roi-calculator/',
   '/tools/dpdp-act-qa/',
   '/tools/dpdp-eval-harness/',
+  '/tools/dpdp-guarded-agent/',
   '/thinking/gcc-decision-rights/',
 ];
 
