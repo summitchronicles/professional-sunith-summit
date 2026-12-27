@@ -211,7 +211,8 @@
   border-bottom: 1px solid var(--rule);
   vertical-align: top;
   color: var(--fg2);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .dpdp-agent th {
@@ -285,6 +286,7 @@
   .dpdp-agent .eval-block td {
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
     gap: 12px;
     border: 0;
     padding: 4px 12px;
@@ -297,7 +299,13 @@
     font-size: 11px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    flex: 0 0 42%;
+    flex: 0 0 38%;
+  }
+
+  .dpdp-agent .eval-block td > span {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
   }
 
   .dpdp-agent .eval-block td:first-child {
@@ -317,6 +325,24 @@
 
   .dpdp-agent .sub {
     font-size: 20px;
+  }
+}
+
+@media (min-width: 701px) {
+  .dpdp-agent th {
+    white-space: nowrap;
+  }
+
+  .dpdp-agent td[data-label='ID'],
+  .dpdp-agent td[data-label='#'],
+  .dpdp-agent td[data-label='Result'],
+  .dpdp-agent td[data-label='Latency'],
+  .dpdp-agent td[data-label='Tool'] {
+    white-space: nowrap;
+  }
+
+  .dpdp-agent td[data-label='Where in code'] {
+    min-width: 13.5rem;
   }
 }
 

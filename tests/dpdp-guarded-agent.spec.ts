@@ -93,12 +93,20 @@ async function scrollThroughPage(page: import('@playwright/test').Page) {
     const step = Math.max(240, Math.floor(window.innerHeight * 0.7));
     const max = document.body.scrollHeight;
     for (let y = 0; y < max; y += step) {
-      window.scrollTo(0, y);
+      window.scrollTo({ top: y, behavior: 'instant' });
       await new Promise((r) => setTimeout(r, 40));
     }
-    window.scrollTo(0, document.body.scrollHeight);
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
   });
   await page.waitForTimeout(120);
+}
+
+async function scrollHeadingToTop(page: import('@playwright/test').Page, selector: string) {
+  await page.locator(selector).evaluate((el) => {
+    const top = el.getBoundingClientRect().top + window.scrollY - 84;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+  });
+  await page.waitForTimeout(80);
 }
 
 test.describe('Guarded DPDP Tool-Using Agent Build 04', () => {
@@ -166,9 +174,9 @@ test.describe('Guarded DPDP Tool-Using Agent Build 04', () => {
     await scrollThroughPage(page);
     await page.evaluate(() => window.scrollTo(0, 0));
     await saveShot(page, 'build04_top_1280');
-    await page.locator('#safeguards').scrollIntoViewIfNeeded();
+    await scrollHeadingToTop(page, '#safeguards');
     await saveShot(page, 'build04_safeguards_1280');
-    await page.locator('#results').scrollIntoViewIfNeeded();
+    await scrollHeadingToTop(page, '#results');
     await saveShot(page, 'build04_results_1280');
     await assertNoOverflow(page);
     await assertNoHiddenAfterScroll(page);
@@ -178,9 +186,9 @@ test.describe('Guarded DPDP Tool-Using Agent Build 04', () => {
     await scrollThroughPage(page);
     await page.evaluate(() => window.scrollTo(0, 0));
     await saveShot(page, 'build04_top_390');
-    await page.locator('#safeguards').scrollIntoViewIfNeeded();
+    await scrollHeadingToTop(page, '#safeguards');
     await saveShot(page, 'build04_safeguards_390');
-    await page.locator('#results').scrollIntoViewIfNeeded();
+    await scrollHeadingToTop(page, '#results');
     await saveShot(page, 'build04_results_390');
     await assertNoOverflow(page);
     await assertNoHiddenAfterScroll(page);
@@ -201,7 +209,7 @@ test.describe('Guarded DPDP Tool-Using Agent Build 04', () => {
       'Build 04 · Agent · GUARDED LOCAL',
     );
     await scrollThroughPage(page);
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.locator('a[href="/tools/dpdp-guarded-agent/"]').scrollIntoViewIfNeeded();
     await saveShot(page, 'tools_index_1280');
     await page.getByRole('link', { name: /Guarded DPDP Tool-Using Agent/i }).click();
     await expect(page).toHaveURL(/\/tools\/dpdp-guarded-agent\/?/);
@@ -213,7 +221,7 @@ test.describe('Guarded DPDP Tool-Using Agent Build 04', () => {
     const toolsText = await page.locator('.tools').innerText();
     expect(toolsText.includes('\u2014'), 'em dash on tools index').toBeFalsy();
     await scrollThroughPage(page);
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.locator('a[href="/tools/dpdp-guarded-agent/"]').scrollIntoViewIfNeeded();
     await saveShot(page, 'tools_index_390');
     await page.getByRole('link', { name: /Guarded DPDP Tool-Using Agent/i }).click();
     await expect(page).toHaveURL(/\/tools\/dpdp-guarded-agent\/?/);
