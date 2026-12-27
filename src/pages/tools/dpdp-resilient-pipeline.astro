@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import '../../styles/dpdp-resilient-pipeline.css';
+
+const title = 'Resilient DPDP Request Pipeline';
+const description =
+  'Local DPDP request pipeline on SQLite. Across 10 approved failure scenarios, 10/10 PASS in 175.4 ms at ₹0 API cost. Build 05 by Sunith Kumar Kokku.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="dpdp-pipeline" id="dpdp-pipeline">
+    <div class="wrap">
+      <a class="back-link" href="/tools/">&larr; Tools</a>
+      <div class="topbar">
+        <p class="kicker">Build 05 · Reliable systems</p>
+        <span class="tag">LOCAL SQLITE</span>
+      </div>
+
+      <header>
+        <h1 class="pipeline-title">Resilient DPDP Request Pipeline</h1>
+        <p class="sub">
+          A pipeline that survives pressure keeps reliability in stored state and database rules, not
+          in hoping nothing crashes.
+        </p>
+      </header>
+
+      <p class="status">
+        Status: 100% local: Python standard library, <code>sqlite3</code>, and <code>pyyaml</code>, ₹0
+        API cost, no external calls. Public DPDP compliance workflows only (breach triage, erasure,
+        consent audit); all customer references are EXAMPLE ids. Not legal advice. Official verified
+        final run: <code>20261227-230322_resilience.json</code> (27 Dec 2026, 11:03 PM IST, seed 7),
+        10/10 PASS in 175.4 ms total across all 10 approved final scenarios.
+      </p>
+      <p class="idea">
+        The one idea: A pipeline that survives pressure is one where a crash, a duplicate, a retry
+        storm, or a bad request can happen at the worst moment and the final outcome is still right:
+        each request becomes exactly one ticket, each notification goes out once, urgent work goes
+        first, and nothing waits forever. It continues
+        <a href="/tools/dpdp-act-qa/">Build 02</a> and
+        <a href="/tools/dpdp-eval-harness/">Build 03</a> (plus Build 04's guarded actions) by making
+        the request processing behind those actions durable.
+      </p>
+
+      <div class="build-body">
+        <h2>In my own words</h2>
+        <p>
+          A system survives pressure when reliability lives in stored state and database rules, not in hoping nothing crashes. I built a local DPDP compliance pipeline and broke it on purpose across 10 approved failure scenarios, passing 10 of 10 in 175 ms at ₹0 API cost. After a crash, it resumed from the last checkpoint without redoing finished work, and idempotency keys plus a transactional outbox kept every request to one ticket and one delivery even when the crash hit between saving and marking the step done. Backoff with jitter spread 10 retries across 0.824 seconds instead of one synchronized wave, live breach triage jumped ahead of batch audits without starving them, a stale version check blocked a silent overwrite, and a poison pill moved to the dead-letter queue after 3 attempts while healthy jobs finished. Everything runs locally on SQLite with simulated crashes and a simulated clock, proving the state-machine rules on one machine before scaling out.
+        </p>
+
+        <h2>The 4 pipeline steps</h2>
+        <ol>
+          <li>
+            <strong>validate:</strong> required fields present, lane is <code>live</code> or
+            <code>batch</code>. A malformed request is a permanent error.
+          </li>
+          <li>
+            <strong>triage:</strong> label the request (urgent for live, normal for batch).
+          </li>
+          <li>
+            <strong>persist_ticket_and_outbox:</strong> insert the ticket and its outbox events in one
+            atomic database transaction (<code>INSERT OR IGNORE</code> on the idempotency key).
+          </li>
+          <li>
+            <strong>dispatch_outbox:</strong> deliver each undispatched event to the receiver. The
+            receiver's <code>deliveries</code> table uses the event id as its primary key, so a
+            repeated delivery is ignored.
+          </li>
+        </ol>
+
+        <h2>Plain-English glossary</h2>
+        <ul>
+          <li>
+            <strong>Checkpointing:</strong> after each step finishes, the pipeline writes "this job
+            finished step X" to disk. After a crash, the restarted worker reads those notes and skips
+            finished steps, continuing from the first unfinished one.
+          </li>
+          <li>
+            <strong>Idempotency key:</strong> a unique label for one request (for example
+            <code>EXAMPLE-BREACH-001</code>). The database refuses a second job or ticket with the
+            same key, so a retry or duplicate submission returns the existing ticket instead of
+            creating another. Outbox events use <code>request key + event name</code>.
+          </li>
+          <li>
+            <strong>Transactional outbox:</strong> the ticket and the "please notify" message (the
+            outbox row) are saved in one database transaction, so you never get a ticket without its
+            notification, or a notification without its ticket. A separate dispatcher delivers outbox
+            rows afterwards and marks each one <code>dispatched_at</code>.
+          </li>
+          <li>
+            <strong>Exponential backoff with jitter:</strong> after a temporary failure, wait longer
+            each time (1 s, 2 s, 4 s, capped at 30 s) and add a small random extra wait (jitter, 0-1
+            s): <code>delay = min(2^attempt * t0 + U(0, t0), t_max)</code>. Jitter stops many failed
+            jobs from retrying at the same instant and overloading the system again.
+          </li>
+          <li>
+            <strong>Live-over-batch priority and starvation guard:</strong> urgent live jobs (72-hour
+            breach triage) are picked before batch jobs (erasure and consent audits). The guard stops
+            batch from waiting forever: after K live jobs in a row (K = 3 here), or when a batch job
+            waits past an aging threshold, the oldest batch job runs.
+          </li>
+          <li>
+            <strong>Optimistic concurrency (compare-and-set):</strong> each ticket has a version
+            number. An editor reads version 1 and saves with "update only WHERE version = 1". If
+            someone else saved first (now version 2), zero rows change and the save is rejected with
+            <code>VersionConflictError</code> instead of silently overwriting.
+          </li>
+          <li>
+            <strong>Dead-letter queue (DLQ):</strong> a side table for jobs that cannot succeed (a
+            malformed "poison pill"). After <code>max_retries</code> (3) failed attempts, the job is
+            moved there with its reason, and healthy jobs keep flowing.
+          </li>
+          <li>
+            <strong>Seeded fault injection:</strong> a test harness that deliberately breaks the
+            pipeline at chosen points. "Seeded" means randomness is fixed by a number (seed 7), so
+            every run breaks things in the same way and results can be compared.
+          </li>
+          <li>
+            <strong>Simulated crash:</strong> the worker raises <code>SimulatedCrash</code> (a
+            <code>BaseException</code>, so ordinary error handlers cannot swallow it), then closes and
+            reopens the database connection like a process restart. Jobs left "running" return to
+            "queued" and resume from checkpoints.
+          </li>
+        </ul>
+
+        <h2 id="results">Official verified final run (27 Dec 2026)</h2>
+        <p class="run-note">
+          Official run <code>20261227-230322_resilience.json</code>, 27 Dec 2026, 11:03 PM IST, seed
+          7. 10/10 PASS, exit code 0, 175.4 ms total, ₹0 API cost. All 10 scenarios are
+          <code>status: final</code> and approved by Sunith on 27 Dec 2026.
+        </p>
+        <div class="eval-block">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Scenario</th>
+                  <th>Rule tested</th>
+                  <th>Result</th>
+                  <th>Latency</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="ID"><span><code>f01</code></span></td>
+                  <td data-label="Scenario"><span>Clean happy path</span></td>
+                  <td data-label="Rule tested"><span>With no failure, the 4 steps run once each and end with 1 ticket and 1 dispatched event.</span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                  <td data-label="Latency"><span>11.4 ms</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>f02</code></span></td>
+                  <td data-label="Scenario"><span>Crash after triage</span></td>
+                  <td data-label="Rule tested"><span>After a crash, the restart continues from the last checkpoint instead of starting over.</span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                  <td data-label="Latency"><span>10.7 ms</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>f03</code></span></td>
+                  <td data-label="Scenario"><span>Duplicate request, same key</span></td>
+                  <td data-label="Rule tested"><span>Sending the same request twice returns the existing ticket and never creates a second one.</span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                  <td data-label="Latency"><span>7.7 ms</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>f04</code></span></td>
+                  <td data-label="Scenario"><span>Crash after ticket + outbox commit, before checkpoint</span></td>
+                  <td data-label="Rule tested"><span>If the ticket was saved but the step was not marked done, the re-run does not create a second ticket or event.</span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                  <td data-label="Latency"><span>9.8 ms</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>f05</code></span></td>
+                  <td data-label="Scenario"><span>Crash mid outbox dispatch</span></td>
+                  <td data-label="Rule tested"><span>Already-delivered events are not sent again, and remaining events still get delivered (injects two crashes: one after event 1 was marked, and one after event 2 was delivered but before it was marked).</span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                  <td data-label="Latency"><span>13.3 ms</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>f06</code></span></td>
+                  <td data-label="Scenario"><span>Transient failures, 10 jobs, backoff + jitter</span></td>
+                  <td data-label="Rule tested"><span>Temporary failures are retried later, and jitter spreads 10 retries across 0.824 seconds instead of one synchronized wave.</span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                  <td data-label="Latency"><span>55.2 ms</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>f07</code></span></td>
+                  <td data-label="Scenario"><span>Poison pill</span></td>
+                  <td data-label="Rule tested"><span>A request that can never succeed moves to the dead-letter queue after 3 attempts while healthy jobs finish.</span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                  <td data-label="Latency"><span>14.2 ms</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>f08</code></span></td>
+                  <td data-label="Scenario"><span>Live-over-batch priority</span></td>
+                  <td data-label="Rule tested"><span>An urgent live request is handled before batch requests already waiting.</span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                  <td data-label="Latency"><span>18.6 ms</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>f09</code></span></td>
+                  <td data-label="Scenario"><span>Starvation guard</span></td>
+                  <td data-label="Rule tested"><span>Even if live requests keep arriving, a waiting batch request runs within the guard window (after 3 live jobs in a row).</span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                  <td data-label="Latency"><span>27.9 ms</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>f10</code></span></td>
+                  <td data-label="Scenario"><span>Concurrent edits, same ticket</span></td>
+                  <td data-label="Rule tested"><span>The first save wins; the second save with a stale version is rejected instead of silently overwriting.</span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                  <td data-label="Latency"><span>6.6 ms</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h2 id="limitations">Honest limitations</h2>
+        <ul>
+          <li>
+            <strong>Single machine, single worker, SQLite.</strong> This is a local simulation of
+            durability rules, not a distributed queue. It does not test multiple workers racing on
+            the same job, network partitions, or disk loss.
+          </li>
+          <li>
+            <strong>Simulated crashes, not killed processes.</strong> A crash is an exception plus a
+            close and reopen of the database. Committed transactions survive as they would after a
+            real crash, but OS-level kills and power loss are not tested.
+          </li>
+          <li>
+            <strong>Simulated clock.</strong> Retry delays run on a clock that jumps forward; nothing
+            really sleeps. Real timing, clock skew, and slow downstream calls are not measured.
+          </li>
+          <li>
+            <strong>Simulated receiver.</strong> Delivery is a row in a local <code>deliveries</code>
+            table that deduplicates by event id. No email or message broker is involved, and nothing
+            is sent anywhere.
+          </li>
+          <li>
+            <strong>Small test set.</strong> Passing 10 approved scenarios proves these specific
+            failure modes are handled, not that every failure mode is covered.
+          </li>
+          <li>
+            <strong>Priority is between jobs.</strong> A running batch job is not interrupted
+            mid-step by a newly arrived live job; priority applies when the next job is picked.
+          </li>
+        </ul>
+      </div>
+
+      <div class="pipeline-disclaimer">
+        <span>PUBLIC DPDP COMPLIANCE WORKFLOWS ONLY · LOCAL SQLITE · NOT LEGAL ADVICE</span>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

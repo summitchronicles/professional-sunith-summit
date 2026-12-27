@@ -3,7 +3,7 @@ import BaseLayout from '../../components/layout/BaseLayout.astro';
 
 const title = 'Tools';
 const description =
-  'Practical tools from Sunith Kumar Kokku, including the Build 01 AI ROI calculator, the Build 02 DPDP Act Q&A retrieval build, the Build 03 DPDP eval harness, and the Build 04 guarded DPDP tool-using agent.';
+  'Practical tools from Sunith Kumar Kokku, including the Build 01 AI ROI calculator, the Build 02 DPDP Act Q&A retrieval build, the Build 03 DPDP eval harness, the Build 04 guarded DPDP tool-using agent, and the Build 05 resilient DPDP request pipeline.';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -12,8 +12,9 @@ const description =
     <h1>Tools</h1>
     <p class="tools-lead">
       Small builds for pressure-testing a case, for checking whether a Q&amp;A system finds the right
-      source, for testing whether that score holds, and for checking whether an agent can act only
-      after the checks it cannot talk past.
+      source, for testing whether that score holds, for checking whether an agent can act only after
+      the checks it cannot talk past, and for keeping request processing durable when a crash,
+      duplicate, or retry hits.
     </p>
 
     <div class="tool-list">
@@ -47,6 +48,14 @@ const description =
         <span class="tool-copy">
           A local guarded agent that looks up DPDP law, sorts an inquiry, and writes a local ticket or
           draft notice only after an exact human approval.
+        </span>
+      </a>
+      <a class="tool-link" href="/tools/dpdp-resilient-pipeline/">
+        <span class="tool-meta mono">Build 05 · Pipeline · LOCAL SQLITE</span>
+        <span class="tool-title">Resilient DPDP Request Pipeline</span>
+        <span class="tool-copy">
+          A local pipeline that keeps reliability in stored state and database rules, so a crash,
+          duplicate, or retry still ends with one ticket and one delivery.
         </span>
       </a>
     </div>

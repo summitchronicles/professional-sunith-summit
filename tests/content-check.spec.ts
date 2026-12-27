@@ -166,6 +166,7 @@ test('content pages render structure and visibility correctly', async ({ page, b
 });
 
 test('site pages have no hidden content, no overflow, and hero/header layout is sound', async ({ page }) => {
+  test.setTimeout(120_000);
   const routes = getAllBuiltRoutes().filter((r) => !r.startsWith('/404'));
   expect(routes.length, 'No built routes found').toBeGreaterThan(0);
   fs.mkdirSync(screenshotsDir, { recursive: true });
