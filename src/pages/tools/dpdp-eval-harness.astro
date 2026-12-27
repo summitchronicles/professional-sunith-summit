@@ -1,0 +1,380 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import '../../styles/dpdp-eval-harness.css';
+
+const title = 'DPDP Eval Harness';
+const description =
+  'Local eval harness over the Build 02 DPDP retriever. On 10 held-out questions, hybrid search put the right section #1 on 3 of 10. Build 03 by Sunith Kumar Kokku.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="dpdp-eval" id="dpdp-eval">
+    <div class="wrap">
+      <a class="back-link" href="/tools/">&larr; Tools</a>
+      <div class="topbar">
+        <p class="kicker">Build 03 · Useful AI</p>
+        <span class="tag">RETRIEVAL ONLY</span>
+      </div>
+
+      <header>
+        <h1 class="eval-title">DPDP Eval Harness</h1>
+        <p class="sub">A score on the questions you tuned with is not proof.</p>
+      </header>
+
+      <p class="status">
+        Status: public legal text only (DPDP Act 2023, DPDP Rules 2025). 100% local, ₹0 API cost.
+        Retrieval only: no LLM-written answers yet, so answer faithfulness is not scored here. Not legal
+        advice. All 40 questions across all three splits are marked <code>status: final</code> and
+        approved by Sunith (dev on 20 Dec 2026; held-out and paraphrase on 27 Dec 2026).
+      </p>
+      <p class="idea">
+        The one idea: a score on the questions you tuned with is not proof. Build 03 asks three harder
+        questions of the same Build 02 retriever (BM25, local <code>BAAI/bge-small-en-v1.5</code>
+        embeddings, and hybrid reciprocal-rank fusion over the same 271 DPDP chunks).
+      </p>
+
+      <div class="build-body">
+        <h2>In my own words</h2>
+        <p>
+          A high score on familiar questions says little about how a system holds up in the wild. After Build 02 hit 20/20 in the first 5 results on my original DPDP questions, I built a local eval harness (₹0 API cost) to test what breaks: whether the right legal section lands #1 or in the first 5, how high it ranks (more credit for #2 than #5), how wide the uncertainty range is on small test sets, and whether every citation matches the source text word for word. On 10 new questions covering unseen sections, hybrid search put the right section #1 on only 3 of 10 (down from 15 of 20). On 10 everyday rewordings of the original questions, it found the right section in the first 5 on 7 of 10 (down from 10 of 10). That is why I measure before swapping models: any upgrade has to survive unseen questions and everyday wording, not just the test set it grew up on.
+        </p>
+
+        <h2>Three harder questions</h2>
+        <p>
+          Build 03 asks three harder questions of the same
+          <a href="/tools/dpdp-act-qa/">Build 02</a> retriever (BM25, local
+          <code>BAAI/bge-small-en-v1.5</code> embeddings, and hybrid reciprocal-rank fusion over the same
+          271 DPDP chunks):
+        </p>
+        <ol>
+          <li>
+            <strong>How sure are we?</strong> Report an uncertainty range, not just a count.
+          </li>
+          <li>
+            <strong>Does it hold on new questions?</strong> Test on a held-out slice of 10 questions
+            covering unseen sections never used while building.
+          </li>
+          <li>
+            <strong>Does it survive rewording?</strong> Test on 10 everyday paraphrases of approved
+            questions.
+          </li>
+        </ol>
+
+        <h2>How to read the scores</h2>
+        <ul>
+          <li>
+            <strong>#1 result (Hit@1):</strong> share of questions where the #1 result is an expected
+            section.
+          </li>
+          <li>
+            <strong>First 3 (Hit@3):</strong> share where an expected section appears anywhere in the
+            first 3 results.
+          </li>
+          <li>
+            <strong>First 5 (Hit@5):</strong> share where an expected section appears anywhere in the
+            first 5 results.
+          </li>
+          <li>
+            <strong>Rank score (MRR@5, Mean Reciprocal Rank, top 5):</strong> for each question, take 1
+            divided by the rank of the first expected section (rank 1 = 1.0, rank 2 = 0.5, rank 3 = 0.33,
+            rank 5 = 0.2; 0 if not in the top 5), then average. Rewards finding the right section near
+            the top, not just somewhere in the top 5.
+          </li>
+          <li>
+            <strong>Uncertainty range (Wilson 95% confidence interval):</strong> the range the true hit
+            rate plausibly lies in, given how few questions there are. With 20 questions it is wide; with
+            10 it is wider. Overlapping ranges mean a gap between two modes is not proven.
+          </li>
+          <li>
+            <strong>Citation check (grounding):</strong> share of returned passages whose id is a real
+            chunk in <code>chunks.jsonl</code> and whose text and citation are identical to that stored
+            chunk. Checks that the passage is verbatim law, not that it answers the question.
+          </li>
+          <li>
+            <strong>Latency:</strong> retrieval time per question in milliseconds, median and p95 (the
+            time 95% of questions finish within, nearest-rank), after one warm-up. Varies with machine
+            load.
+          </li>
+          <li>
+            <strong>API cost:</strong> ₹0, everything runs locally.
+          </li>
+        </ul>
+
+        <h2 id="results">Official verified final run (27 Dec 2026)</h2>
+        <p class="run-note">Official run <code>20261227-170031_harness.json</code>, 27 Dec 2026, 10:30 PM IST.</p>
+
+        <h3>Dev split (20 questions, approved 20 Dec 2026)</h3>
+        <p>Reproduces Build 02's 20 Dec counts exactly.</p>
+        <div class="eval-block">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mode</th>
+                  <th>#1 result (Hit@1)</th>
+                  <th>First 3 (Hit@3)</th>
+                  <th>First 5 (Hit@5)</th>
+                  <th>Rank score (MRR@5)</th>
+                  <th>Citation check</th>
+                  <th>Median / p95</th>
+                  <th>API cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Mode">Keyword (BM25)</td>
+                  <td data-label="#1 result (Hit@1)">14/20 (70%, Wilson 95% 48%-85%)</td>
+                  <td data-label="First 3 (Hit@3)">16/20</td>
+                  <td data-label="First 5 (Hit@5)">18/20 (90%, Wilson 95% 70%-97%)</td>
+                  <td data-label="Rank score (MRR@5)">0.775</td>
+                  <td data-label="Citation check">100%</td>
+                  <td data-label="Median / p95">0.3 / 0.4 ms</td>
+                  <td data-label="API cost">₹0</td>
+                </tr>
+                <tr>
+                  <td data-label="Mode">Meaning (Dense, bge-small)</td>
+                  <td data-label="#1 result (Hit@1)">13/20 (65%, Wilson 95% 43%-82%)</td>
+                  <td data-label="First 3 (Hit@3)">17/20</td>
+                  <td data-label="First 5 (Hit@5)">20/20 (100%, Wilson 95% 84%-100%)</td>
+                  <td data-label="Rank score (MRR@5)">0.785</td>
+                  <td data-label="Citation check">100%</td>
+                  <td data-label="Median / p95">8.1 / 9.4 ms</td>
+                  <td data-label="API cost">₹0</td>
+                </tr>
+                <tr>
+                  <td data-label="Mode">Hybrid (BM25 + Dense, RRF)</td>
+                  <td data-label="#1 result (Hit@1)">15/20 (75%, Wilson 95% 53%-89%)</td>
+                  <td data-label="First 3 (Hit@3)">18/20</td>
+                  <td data-label="First 5 (Hit@5)">20/20 (100%, Wilson 95% 84%-100%)</td>
+                  <td data-label="Rank score (MRR@5)">0.850</td>
+                  <td data-label="Citation check">100%</td>
+                  <td data-label="Median / p95">8.4 / 12.3 ms</td>
+                  <td data-label="API cost">₹0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>Held-out split (10 questions on unseen sections, approved 27 Dec 2026)</h3>
+        <div class="eval-block">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mode</th>
+                  <th>#1 result (Hit@1)</th>
+                  <th>First 3 (Hit@3)</th>
+                  <th>First 5 (Hit@5)</th>
+                  <th>Rank score (MRR@5)</th>
+                  <th>Citation check</th>
+                  <th>Median / p95</th>
+                  <th>API cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Mode">Keyword (BM25)</td>
+                  <td data-label="#1 result (Hit@1)">3/10 (30%, Wilson 95% 11%-60%)</td>
+                  <td data-label="First 3 (Hit@3)">6/10</td>
+                  <td data-label="First 5 (Hit@5)">6/10 (60%, Wilson 95% 31%-83%)</td>
+                  <td data-label="Rank score (MRR@5)">0.417</td>
+                  <td data-label="Citation check">100%</td>
+                  <td data-label="Median / p95">0.4 / 0.6 ms</td>
+                  <td data-label="API cost">₹0</td>
+                </tr>
+                <tr>
+                  <td data-label="Mode">Meaning (Dense, bge-small)</td>
+                  <td data-label="#1 result (Hit@1)">3/10 (30%, Wilson 95% 11%-60%)</td>
+                  <td data-label="First 3 (Hit@3)">3/10</td>
+                  <td data-label="First 5 (Hit@5)">5/10 (50%, Wilson 95% 24%-76%)</td>
+                  <td data-label="Rank score (MRR@5)">0.340</td>
+                  <td data-label="Citation check">100%</td>
+                  <td data-label="Median / p95">8.9 / 12.5 ms</td>
+                  <td data-label="API cost">₹0</td>
+                </tr>
+                <tr>
+                  <td data-label="Mode">Hybrid (BM25 + Dense, RRF)</td>
+                  <td data-label="#1 result (Hit@1)">3/10 (30%, Wilson 95% 11%-60%)</td>
+                  <td data-label="First 3 (Hit@3)">7/10</td>
+                  <td data-label="First 5 (Hit@5)">7/10 (70%, Wilson 95% 40%-89%)</td>
+                  <td data-label="Rank score (MRR@5)">0.450</td>
+                  <td data-label="Citation check">100%</td>
+                  <td data-label="Median / p95">9.3 / 10.3 ms</td>
+                  <td data-label="API cost">₹0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>Paraphrase split (10 everyday rewordings of dev questions, approved 27 Dec 2026)</h3>
+        <div class="eval-block">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mode</th>
+                  <th>#1 result (Hit@1)</th>
+                  <th>First 3 (Hit@3)</th>
+                  <th>First 5 (Hit@5)</th>
+                  <th>Rank score (MRR@5)</th>
+                  <th>Citation check</th>
+                  <th>Median / p95</th>
+                  <th>API cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Mode">Keyword (BM25)</td>
+                  <td data-label="#1 result (Hit@1)">1/10 (10%, Wilson 95% 2%-40%)</td>
+                  <td data-label="First 3 (Hit@3)">4/10</td>
+                  <td data-label="First 5 (Hit@5)">5/10 (50%, Wilson 95% 24%-76%)</td>
+                  <td data-label="Rank score (MRR@5)">0.275</td>
+                  <td data-label="Citation check">100%</td>
+                  <td data-label="Median / p95">0.3 / 0.5 ms</td>
+                  <td data-label="API cost">₹0</td>
+                </tr>
+                <tr>
+                  <td data-label="Mode">Meaning (Dense, bge-small)</td>
+                  <td data-label="#1 result (Hit@1)">4/10 (40%, Wilson 95% 17%-69%)</td>
+                  <td data-label="First 3 (Hit@3)">8/10</td>
+                  <td data-label="First 5 (Hit@5)">8/10 (80%, Wilson 95% 49%-94%)</td>
+                  <td data-label="Rank score (MRR@5)">0.600</td>
+                  <td data-label="Citation check">100%</td>
+                  <td data-label="Median / p95">8.3 / 14.6 ms</td>
+                  <td data-label="API cost">₹0</td>
+                </tr>
+                <tr>
+                  <td data-label="Mode">Hybrid (BM25 + Dense, RRF)</td>
+                  <td data-label="#1 result (Hit@1)">4/10 (40%, Wilson 95% 17%-69%)</td>
+                  <td data-label="First 3 (Hit@3)">7/10</td>
+                  <td data-label="First 5 (Hit@5)">7/10 (70%, Wilson 95% 40%-89%)</td>
+                  <td data-label="Rank score (MRR@5)">0.533</td>
+                  <td data-label="Citation check">100%</td>
+                  <td data-label="Median / p95">9.9 / 14.3 ms</td>
+                  <td data-label="API cost">₹0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>Same 10 questions: original wording vs everyday paraphrase</h3>
+        <div class="eval-block">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mode</th>
+                  <th>Original #1</th>
+                  <th>Original first 5</th>
+                  <th>Original MRR@5</th>
+                  <th>Paraphrase #1</th>
+                  <th>Paraphrase first 5</th>
+                  <th>Paraphrase MRR@5</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Mode">Keyword (BM25)</td>
+                  <td data-label="Original #1">6/10</td>
+                  <td data-label="Original first 5">8/10</td>
+                  <td data-label="Original MRR@5">0.675</td>
+                  <td data-label="Paraphrase #1">1/10</td>
+                  <td data-label="Paraphrase first 5">5/10</td>
+                  <td data-label="Paraphrase MRR@5">0.275</td>
+                </tr>
+                <tr>
+                  <td data-label="Mode">Meaning (Dense, bge-small)</td>
+                  <td data-label="Original #1">6/10</td>
+                  <td data-label="Original first 5">10/10</td>
+                  <td data-label="Original MRR@5">0.745</td>
+                  <td data-label="Paraphrase #1">4/10</td>
+                  <td data-label="Paraphrase first 5">8/10</td>
+                  <td data-label="Paraphrase MRR@5">0.600</td>
+                </tr>
+                <tr>
+                  <td data-label="Mode">Hybrid (BM25 + Dense, RRF)</td>
+                  <td data-label="Original #1">7/10</td>
+                  <td data-label="Original first 5">10/10</td>
+                  <td data-label="Original MRR@5">0.800</td>
+                  <td data-label="Paraphrase #1">4/10</td>
+                  <td data-label="Paraphrase first 5">7/10</td>
+                  <td data-label="Paraphrase MRR@5">0.533</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h2>Honest reading</h2>
+        <ul>
+          <li>
+            On dev, hybrid leads, but the uncertainty ranges overlap (hybrid #1 result 15/20, Wilson 95%
+            53%-89%, vs BM25 14/20, 48%-85%). One extra question is not a proven difference at 20
+            questions.
+          </li>
+          <li>
+            Unseen sections are much harder: hybrid's #1 result drops from 15/20 on dev to 3/10 on
+            held-out, and it finds the right section in the first 5 on 7/10.
+          </li>
+          <li>
+            Rewording hurts every mode: hybrid finds the right section in the first 5 for all 10 source
+            questions, but only 7/10 of their everyday paraphrases. On paraphrases, dense (8/10 in first
+            5, rank score 0.600) edges hybrid (7/10, 0.533), though the uncertainty ranges are too wide
+            to call it.
+          </li>
+          <li>
+            Citation check is 100% everywhere because v1 returns stored chunks verbatim. It will matter
+            once answers are generated.
+          </li>
+          <li>
+            Latency varies with machine load; a repeat run right after the official one produced
+            identical ranks and scores.
+          </li>
+        </ul>
+
+        <h2 id="failures">Failure cases inspected</h2>
+        <p>Hybrid misses inspected on the official run:</p>
+        <ul>
+          <li>
+            <strong>h02</strong> (expected Act:8(2), contract with a processor): missed top 5. #1 was
+            Rules First Schedule Part B item 13 (a Consent Manager rule). The question says "payroll
+            vendor ... on its behalf" and "bank details"; Act:8(2) says "Data Processor" and shares only
+            "behalf" and "process", while item 13 mentions "scheduled bank" and "behalf".
+          </li>
+          <li>
+            <strong>h03</strong> (expected Act:8(3), data used for a loan decision must be accurate):
+            missed top 5. #1 was Act:5(1), the consent notice. The question never says "accurate",
+            "complete", or "consistent", the words Act:8(3) uses.
+          </li>
+          <li>
+            <strong>p03</strong> (paraphrase of q04, expected Act:6(4), 6(6), 8(7)): q04 was rank 1; the
+            paraphrase missed top 5. "Said yes" and "take that back" replace "consent" and "withdraw", so
+            BM25 shares no words with Act:6(4) or 6(6), and hybrid follows BM25 here. Dense alone still
+            found Act:8(7) at rank 2.
+          </li>
+          <li>
+            <strong>p10</strong> (paraphrase of q20, expected Act:27(1), 29(1), 18(1)): missed by all
+            modes; q20 itself was only rank 4 for hybrid. "Complain" and "challenge that body's order"
+            avoid "Board" and "appeal".
+          </li>
+        </ul>
+
+        <h2>What's next</h2>
+        <ul>
+          <li>Build 04: tool-using agent with guardrails and an approval gate.</li>
+          <li>
+            Later in Build 03: LLM-written answers with faithfulness and citation checks, and "I don't
+            know" refusals.
+          </li>
+        </ul>
+      </div>
+
+      <div class="eval-disclaimer">
+        <span>PUBLIC GOVERNMENT TEXT ONLY · RETRIEVAL EVALUATION · NOT LEGAL ADVICE</span>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
