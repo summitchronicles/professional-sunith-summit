@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import '../../styles/ai-dev-productivity.css';
+
+const title = 'AI Dev-Productivity & Realised-Benefit Tracker';
+const description =
+  'Local AI dev-productivity tracker on EXAMPLE synthetic data. Across 8 team profiles, 8/8 PASS in 185.8 ms at ₹0 API cost. Build 07 by Sunith Kumar Kokku.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="prod-tracker" id="prod-tracker">
+    <div class="wrap">
+      <a class="back-link" href="/tools/">&larr; Tools</a>
+      <div class="topbar">
+        <p class="kicker">Build 07 · Useful AI</p>
+        <span class="tag">LOCAL TRACKER</span>
+      </div>
+
+      <header>
+        <h1 class="tracker-title">AI Dev-Productivity &amp; Realised-Benefit Tracker</h1>
+        <p class="sub">Seat adoption and lines of code do not prove an AI coding rollout paid off.</p>
+      </header>
+
+      <p class="status">
+        Status: 100% local Python tracker, ₹0 API cost, no external calls. EXAMPLE synthetic data only:
+        every team, hour, rate, and dollar figure below is fictional, using an EXAMPLE $65/hr blended
+        rate, with no real employer data. Official verified final run:
+        <code>20261227-233307_productivity.json</code> (27 Dec 2026, 11:33 PM IST), 8/8 scenarios PASS
+        in 185.8 ms total.
+      </p>
+      <p class="idea">
+        The one idea: High seat adoption and more lines of code can mask slower reviews and higher
+        rework. This tracker compares a baseline period against an AI-assisted period and returns one
+        realised-benefit verdict: SCALE, FIX_BOTTLENECK, or PAUSE_OR_CUT. Vanity metrics (seat adoption
+        % and lines-of-code change) are printed for visibility and never decide the verdict.
+      </p>
+
+      <div class="build-body">
+        <h2>In my own words</h2>
+        <p>
+          High seat adoption and more lines of code can look like a win while review queues and rework quietly erase the time AI saved. I built a local tracker that compares a baseline period against an AI-assisted period and returns one verdict: scale, fix the bottleneck, or pause or cut. Instead of vanity adoption metrics, it decides from net realised hours, the monthly value left after review, rework, and license cost, and how quickly enablement pays back. Across 8 team profiles it returned the expected verdict 8 of 8 times in 185.8 ms at ₹0 API cost, telling healthy squads to scale, flagging code-flood review queues and slow payback to fix first, and cutting shelfware or hidden negative net hours. All 8 profiles are synthetic EXAMPLE data valued at an EXAMPLE $65/hr blended rate, proving the decision model cleanly without using any real employer data.
+        </p>
+
+        <h2>Verdict rules (approved 27 Dec 2026)</h2>
+        <p>Checked in this exact order:</p>
+        <ol>
+          <li>
+            <strong>PAUSE_OR_CUT</strong> if net monthly value is &lt;= $0, or escaped defects rose &gt;
+            +2.0 pp, or rework rose &gt; +5.0 pp, or PR cycle time got slower (&gt; 0%).
+          </li>
+          <li>
+            <strong>SCALE</strong> only if net monthly value &gt; $0, realised ROI &gt;= 2.0x, payback
+            &lt;= 6 months, PR cycle time improved &gt;= 15% (delta &lt;= -15%), review wait rose &lt;
+            +25%, rework delta &lt;= +2.0 pp, and escaped-defect delta &lt;= +1.0 pp.
+          </li>
+          <li>
+            <strong>FIX_BOTTLENECK</strong> otherwise: positive net monthly value, but review wait rose
+            &gt;= +25%, or rework rose above +2.0 pp and up to +5.0 pp, or payback &gt; 6 months, or
+            realised ROI is under 2.0x, or cycle-time gain is under 15%.
+          </li>
+        </ol>
+
+        <h2 id="results">Official verified final run (27 Dec 2026, EXAMPLE synthetic data)</h2>
+        <p class="example-banner">
+          <strong>EXAMPLE synthetic data ($65/hr EXAMPLE blended rate)</strong>
+        </p>
+        <p class="run-note">
+          Run <code>20261227-233307_productivity.json</code> (27 Dec 2026, 11:33 PM IST), 8/8 scenarios
+          PASS, exit code 0, 185.8 ms total, ₹0 API cost, deterministic across repeat runs.
+        </p>
+        <div class="eval-block">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Team</th>
+                  <th>Cycle</th>
+                  <th>Review wait</th>
+                  <th>Rework</th>
+                  <th>Defects</th>
+                  <th>Net h/dev</th>
+                  <th>Net $/mo</th>
+                  <th>ROI</th>
+                  <th>Payback</th>
+                  <th>Verdict</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="ID"><span><code>t01</code></span></td>
+                  <td data-label="Team"><span>Healthy mature squad (EXAMPLE)</span></td>
+                  <td data-label="Cycle"><span>-25%</span></td>
+                  <td data-label="Review wait"><span>+5%</span></td>
+                  <td data-label="Rework"><span>0 pp</span></td>
+                  <td data-label="Defects"><span>0 pp</span></td>
+                  <td data-label="Net h/dev"><span>3.5</span></td>
+                  <td data-label="Net $/mo"><span>$3,250</span></td>
+                  <td data-label="ROI"><span>3.5x</span></td>
+                  <td data-label="Payback"><span>2.0 mo</span></td>
+                  <td data-label="Verdict"><span class="verdict"><code>SCALE</code></span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>t02</code></span></td>
+                  <td data-label="Team"><span>Code-flood review bottleneck (EXAMPLE; adoption 90%, LOC +45%)</span></td>
+                  <td data-label="Cycle"><span>-4%</span></td>
+                  <td data-label="Review wait"><span>+60%</span></td>
+                  <td data-label="Rework"><span>0 pp</span></td>
+                  <td data-label="Defects"><span>0 pp</span></td>
+                  <td data-label="Net h/dev"><span>3.0</span></td>
+                  <td data-label="Net $/mo"><span>$4,050</span></td>
+                  <td data-label="ROI"><span>3.25x</span></td>
+                  <td data-label="Payback"><span>2.0 mo</span></td>
+                  <td data-label="Verdict"><span class="verdict"><code>FIX_BOTTLENECK</code></span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>t03</code></span></td>
+                  <td data-label="Team"><span>Quality regression / AI slop (EXAMPLE)</span></td>
+                  <td data-label="Cycle"><span>-20%</span></td>
+                  <td data-label="Review wait"><span>+25%</span></td>
+                  <td data-label="Rework"><span>+8 pp</span></td>
+                  <td data-label="Defects"><span>+4 pp</span></td>
+                  <td data-label="Net h/dev"><span>-1.0</span></td>
+                  <td data-label="Net $/mo"><span>-$2,800</span></td>
+                  <td data-label="ROI"><span>-0.87x</span></td>
+                  <td data-label="Payback"><span>n/a</span></td>
+                  <td data-label="Verdict"><span class="verdict"><code>PAUSE_OR_CUT</code></span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>t04</code></span></td>
+                  <td data-label="Team"><span>Shelfware / license bloat (EXAMPLE; adoption 20%)</span></td>
+                  <td data-label="Cycle"><span>-3%</span></td>
+                  <td data-label="Review wait"><span>+2.5%</span></td>
+                  <td data-label="Rework"><span>0 pp</span></td>
+                  <td data-label="Defects"><span>0 pp</span></td>
+                  <td data-label="Net h/dev"><span>0.5</span></td>
+                  <td data-label="Net $/mo"><span>-$6,700</span></td>
+                  <td data-label="ROI"><span>0.16x</span></td>
+                  <td data-label="Payback"><span>n/a</span></td>
+                  <td data-label="Verdict"><span class="verdict"><code>PAUSE_OR_CUT</code></span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>t05</code></span></td>
+                  <td data-label="Team"><span>Marginal ROI (EXAMPLE)</span></td>
+                  <td data-label="Cycle"><span>-8%</span></td>
+                  <td data-label="Review wait"><span>+8%</span></td>
+                  <td data-label="Rework"><span>0 pp</span></td>
+                  <td data-label="Defects"><span>0 pp</span></td>
+                  <td data-label="Net h/dev"><span>1.3</span></td>
+                  <td data-label="Net $/mo"><span>$390</span></td>
+                  <td data-label="ROI"><span>1.3x</span></td>
+                  <td data-label="Payback"><span>2.0 mo</span></td>
+                  <td data-label="Verdict"><span class="verdict"><code>FIX_BOTTLENECK</code></span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>t06</code></span></td>
+                  <td data-label="Team"><span>High onboarding cost, slow payback (EXAMPLE)</span></td>
+                  <td data-label="Cycle"><span>-20%</span></td>
+                  <td data-label="Review wait"><span>+10%</span></td>
+                  <td data-label="Rework"><span>0 pp</span></td>
+                  <td data-label="Defects"><span>0 pp</span></td>
+                  <td data-label="Net h/dev"><span>4.0</span></td>
+                  <td data-label="Net $/mo"><span>$3,900</span></td>
+                  <td data-label="ROI"><span>2.5x</span></td>
+                  <td data-label="Payback"><span>9.0 mo</span></td>
+                  <td data-label="Verdict"><span class="verdict"><code>FIX_BOTTLENECK</code></span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>t07</code></span></td>
+                  <td data-label="Team"><span>Disciplined 10-dev team, small spend (EXAMPLE)</span></td>
+                  <td data-label="Cycle"><span>-18%</span></td>
+                  <td data-label="Review wait"><span>+4%</span></td>
+                  <td data-label="Rework"><span>0 pp</span></td>
+                  <td data-label="Defects"><span>0 pp</span></td>
+                  <td data-label="Net h/dev"><span>4.0</span></td>
+                  <td data-label="Net $/mo"><span>$1,950</span></td>
+                  <td data-label="ROI"><span>4.0x</span></td>
+                  <td data-label="Payback"><span>1.5 mo</span></td>
+                  <td data-label="Verdict"><span class="verdict"><code>SCALE</code></span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><span><code>t08</code></span></td>
+                  <td data-label="Team"><span>Hidden negative net hours (EXAMPLE; gross coding saved 10 h/dev)</span></td>
+                  <td data-label="Cycle"><span>-22%</span></td>
+                  <td data-label="Review wait"><span>+50%</span></td>
+                  <td data-label="Rework"><span>+4 pp</span></td>
+                  <td data-label="Defects"><span>+2 pp</span></td>
+                  <td data-label="Net h/dev"><span>-1.5</span></td>
+                  <td data-label="Net $/mo"><span>-$3,150</span></td>
+                  <td data-label="ROI"><span>-1.63x</span></td>
+                  <td data-label="Payback"><span>n/a</span></td>
+                  <td data-label="Verdict"><span class="verdict"><code>PAUSE_OR_CUT</code></span></td>
+                  <td data-label="Result"><span>PASS</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h2 id="glossary">Plain-English glossary</h2>
+        <ul>
+          <li>
+            <strong>Cycle time:</strong> median hours from opening a pull request to merging it. A
+            negative change means faster delivery.
+          </li>
+          <li>
+            <strong>Review wait:</strong> median hours from opening a pull request to the first review.
+            A large rise means reviewers are backed up by extra PRs.
+          </li>
+          <li>
+            <strong>Rework rate:</strong> share of merged pull requests reverted or patched within 14
+            days, reported as a percentage-point (pp) change.
+          </li>
+          <li>
+            <strong>Escaped defects:</strong> production or QA defects per merged pull request, also
+            reported as a percentage-point (pp) change.
+          </li>
+          <li>
+            <strong>Net realised hours:</strong> gross coding hours saved minus extra review hours minus
+            extra rework and bug-fix hours, per developer per month. This can be negative even when
+            gross coding time saved looks large.
+          </li>
+          <li>
+            <strong>Net monthly value:</strong> team net hours (net hours per developer times number of
+            developers) times the EXAMPLE $65/hr blended rate, minus monthly AI tool spend.
+          </li>
+          <li>
+            <strong>Realised ROI:</strong> dollar value of team net hours divided by monthly AI tool
+            spend.
+          </li>
+          <li>
+            <strong>Payback:</strong> one-time onboarding and enablement cost divided by positive net
+            monthly value (not applicable when net monthly value is zero or negative).
+          </li>
+          <li>
+            <strong>Vanity metrics:</strong> seat adoption percentage and lines-of-code change. Printed
+            alongside the verdict, never used to pass or fail a squad.
+          </li>
+        </ul>
+
+        <h2 id="limits">Honest limits</h2>
+        <ul>
+          <li>
+            <strong>Synthetic EXAMPLE data only:</strong> All 8 team profiles and the $65/hr blended
+            engineering rate are fictional EXAMPLE inputs created to verify the decision rules without
+            using any real employer data.
+          </li>
+          <li>
+            <strong>Single blended rate and clean inputs:</strong> Real rollouts vary by role, repo, and
+            team maturity, and need reliable Git/issue telemetry rather than self-reported time
+            estimates.
+          </li>
+          <li>
+            <strong>Local rule engine:</strong> Proves the deterministic verdict logic locally in Python
+            before plugging into live engineering telemetry.
+          </li>
+        </ul>
+      </div>
+
+      <div class="tracker-disclaimer">
+        <span>EXAMPLE SYNTHETIC DATA ONLY · LOCAL PYTHON TRACKER · NO REAL EMPLOYER DATA</span>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
