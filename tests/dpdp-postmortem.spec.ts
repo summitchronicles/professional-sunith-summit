@@ -70,6 +70,12 @@ test.describe('DPDP postmortem 001', () => {
       'Postmortem #001: The DPDP Act Q&A tool answered off-topic questions'
     );
     await expect(page.locator('.essay-body')).toContainText(
+      'The DPDP Act Q&A tool (Build 02) is a local tool that searches'
+    );
+    await expect(page.locator('.essay-body')).toContainText(
+      'The local tool now refuses when the best BM25 score across the corpus is below 11.0.'
+    );
+    await expect(page.locator('.essay-body')).toContainText(
       'I can only answer questions about India\'s Digital Personal Data Protection Act 2023 and DPDP Rules 2025.'
     );
 

@@ -6,7 +6,7 @@ This is a blameless review of the process and the system.
 
 ## What happened
 
-The DPDP Act Q&A tool (Build 02) searches India's Digital Personal Data Protection Act 2023 and DPDP Rules 2025 and returns the closest legal passages. When someone asked it something unrelated, such as a pizza recommendation or a question about the EU GDPR, it still returned DPDP passages instead of saying it could not help.
+The DPDP Act Q&A tool (Build 02) is a local tool that searches India's Digital Personal Data Protection Act 2023 and DPDP Rules 2025 and returns the closest legal passages. When someone asked it something unrelated, such as a pizza recommendation or a question about the EU GDPR, it still returned DPDP passages instead of saying it could not help.
 
 ## Impact
 
@@ -26,7 +26,7 @@ Not enough rigorous testing, and assuming that build and run is the only step. T
 
 ## Fix
 
-The tool now refuses when the best BM25 score across the corpus is below 11.0. BM25 is a keyword-match score: it rises when a question shares distinctive words with a passage.
+The local tool now refuses when the best BM25 score across the corpus is below 11.0. BM25 is a keyword-match score: it rises when a question shares distinctive words with a passage.
 
 When it refuses, it shows:
 
