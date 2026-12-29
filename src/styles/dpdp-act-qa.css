@@ -259,6 +259,20 @@
   word-break: break-word;
 }
 
+.dpdp-rag .postmortem-link {
+  margin: 28px 0 0;
+}
+
+.dpdp-rag .postmortem-link a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dpdp-rag .postmortem-link a:hover {
+  color: var(--accent);
+}
+
 .dpdp-rag .rag-disclaimer {
   margin-top: 56px;
   padding-top: 16px;
@@ -374,6 +388,7 @@
   .dpdp-rag .wrap > .status,
   .dpdp-rag .wrap > .idea,
   .dpdp-rag .wrap > .build-body,
+  .dpdp-rag .wrap > .postmortem-link,
   .dpdp-rag .wrap > .rag-disclaimer {
     width: 100%;
     max-width: 62rem;

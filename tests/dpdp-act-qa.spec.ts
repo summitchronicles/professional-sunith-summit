@@ -111,6 +111,10 @@ test.describe('DPDP Act Q&A Build 02', () => {
     await expect(page.locator('.eval-block table')).toContainText('5.9 ms');
     await expect(page.locator('pre, code.language-mermaid')).toHaveCount(0);
     await expect(page.locator('.pipeline li')).toHaveCount(6);
+    await expect(page.getByRole('link', { name: 'Postmortem #001' })).toHaveAttribute(
+      'href',
+      '/tools/dpdp-act-qa/postmortem-001/'
+    );
 
     const visibleText = await page.locator('#dpdp-rag').innerText();
     expect(visibleText.includes('\u2014'), 'em dash in visible copy').toBeFalsy();
