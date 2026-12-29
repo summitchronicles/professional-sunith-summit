@@ -259,6 +259,45 @@
   word-break: break-word;
 }
 
+.dpdp-rag .update-section {
+  margin-top: 48px;
+}
+
+.dpdp-rag .update-section h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 42px);
+  line-height: 1.1;
+  margin: 0 0 12px;
+  color: var(--fg);
+}
+
+.dpdp-rag .update-section p {
+  margin: 0 0 16px;
+  color: var(--fg2);
+}
+
+.dpdp-rag .update-section blockquote {
+  margin: 0 0 16px;
+  padding: 0 0 0 16px;
+  border-left: 2px solid var(--accent);
+  color: var(--fg);
+}
+
+.dpdp-rag .postmortem-link {
+  margin: 28px 0 0;
+}
+
+.dpdp-rag .postmortem-link a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dpdp-rag .postmortem-link a:hover {
+  color: var(--accent);
+}
+
 .dpdp-rag .rag-disclaimer {
   margin-top: 56px;
   padding-top: 16px;
@@ -374,6 +413,8 @@
   .dpdp-rag .wrap > .status,
   .dpdp-rag .wrap > .idea,
   .dpdp-rag .wrap > .build-body,
+  .dpdp-rag .wrap > .update-section,
+  .dpdp-rag .wrap > .postmortem-link,
   .dpdp-rag .wrap > .rag-disclaimer {
     width: 100%;
     max-width: 62rem;
@@ -389,7 +430,8 @@
     max-width: 42rem;
   }
 
-  .dpdp-rag .build-body h2 {
+  .dpdp-rag .build-body h2,
+  .dpdp-rag .update-section h2 {
     max-width: 22ch;
   }
 }

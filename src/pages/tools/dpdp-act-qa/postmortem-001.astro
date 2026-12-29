@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../../components/layout/BaseLayout.astro';
+import ScrollReveal from '../../../components/ui/ScrollReveal.astro';
+import { marked } from 'marked';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const sourcePath = path.resolve('src/builds/postmortem-001.md');
+const source = fs.readFileSync(sourcePath, 'utf8');
+const title = 'Postmortem #001: The DPDP Act Q&A tool answered off-topic questions';
+const bodySource = source.replace(/^# .+\n+/, '');
+const html = marked.parse(bodySource, { gfm: true }) as string;
+const description =
+  'Blameless review of the Build 02 DPDP Act Q&A tool answering off-topic questions. 29 Dec 2026.';
+---
+
+<BaseLayout title={title} description={description} ogType="article">
+  <article class="essay">
+    <div class="essay-reading">
+      <header class="essay-header">
+        <a href="/tools/dpdp-act-qa/" class="back-link mono reveal">&larr; DPDP Act Q&amp;A</a>
+        <span class="mono reveal">29 Dec 2026 / Postmortem</span>
+        <h1 class="reveal">{title}</h1>
+      </header>
+
+      <div class="essay-body prose reveal" set:html={html} />
+    </div>
+  </article>
+
+  <ScrollReveal />
+</BaseLayout>
+
+<style>
+  .essay {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 var(--content-padding) var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .essay-reading {
+    width: 100%;
+    max-width: var(--measure);
+    box-sizing: border-box;
+    padding-left: var(--reading-inset);
+    padding-right: var(--reading-inset);
+  }
+
+  @media (max-width: 760px) {
+    .essay-reading {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+  .essay-header {
+    padding: var(--space-3xl) 0 var(--space-xl);
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: var(--space-xl);
+    color: var(--color-text-muted);
+    transition: color var(--transition-slow);
+  }
+
+  .back-link:hover {
+    color: var(--color-text-primary);
+  }
+
+  .essay-header .mono {
+    display: block;
+    margin-bottom: var(--space-md);
+  }
+
+  .essay-body {
+    max-width: none;
+  }
+
+  .essay-body :global(a) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .essay-body :global(p) {
+    margin-bottom: var(--space-lg);
+    color: var(--color-text-secondary);
+    line-height: 1.85;
+  }
+
+  .essay-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .essay-body :global(strong) {
+    color: var(--color-text-primary);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .essay-body :global(blockquote) {
+    border-left: 2px solid var(--color-accent);
+    padding-left: var(--space-md);
+    margin: var(--space-xl) 0;
+  }
+
+  .essay-body :global(blockquote p) {
+    color: var(--color-text-primary);
+  }
+
+  .essay-body :global(h1) {
+    margin-bottom: var(--space-lg);
+  }
+
+  .essay-body :global(h2) {
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+  }
+</style>

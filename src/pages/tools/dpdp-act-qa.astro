@@ -243,6 +243,33 @@ const description =
         </ul>
       </div>
 
+      <section class="update-section">
+        <h2>Update, 29 Dec 2026: off-topic refusal</h2>
+        <p>
+          The local tool now refuses when the best keyword-match (BM25) score across the corpus is below
+          11.0, and shows this message:
+        </p>
+        <blockquote>
+          I can only answer questions about India's Digital Personal Data Protection Act 2023 and DPDP Rules 2025. Try rephrasing with words like consent, data fiduciary, personal data breach or Data Protection Board.
+        </blockquote>
+        <p>
+          Official local run, 29 Dec 2026, ₹0: it refused all 10 off-topic test questions (pizza,
+          cricket, weather, coding, stock tips, the EU GDPR, US HIPAA, the California Consumer Privacy
+          Act, Brazil's LGPD and a prompt-injection attempt). It wrongly refused 5 of 40 real DPDP
+          questions: none of the 20 development or 10 held-out questions, and 5 of the 10 everyday
+          rewordings.
+        </p>
+        <p>
+          Limits: the cutoff was tuned and tested on the same 50 questions, so results on new questions
+          may be worse. The 5 refused everyday rewordings are logged as the next fix. This page is a
+          write-up of the local tool and does not run queries.
+        </p>
+      </section>
+
+      <p class="postmortem-link">
+        <a href="/tools/dpdp-act-qa/postmortem-001/">Postmortem #001</a>
+      </p>
+
       <div class="rag-disclaimer">
         <span>PUBLIC GOVERNMENT TEXT ONLY · RETRIEVAL EVALUATION · NOT LEGAL ADVICE</span>
       </div>

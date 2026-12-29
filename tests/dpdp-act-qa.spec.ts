@@ -18,9 +18,15 @@ function ensureDirs() {
   fs.mkdirSync(agentArtifactsDir, { recursive: true });
 }
 
-async function saveShot(page: import('@playwright/test').Page, name: string) {
+async function saveShot(
+  page: import('@playwright/test').Page,
+  name: string,
+  opts?: { keepScroll?: boolean }
+) {
   ensureDirs();
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  if (!opts?.keepScroll) {
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  }
   await page.waitForTimeout(80);
   const file = `${name}.png`;
   const buf = await page.screenshot({ fullPage: false });
@@ -111,6 +117,23 @@ test.describe('DPDP Act Q&A Build 02', () => {
     await expect(page.locator('.eval-block table')).toContainText('5.9 ms');
     await expect(page.locator('pre, code.language-mermaid')).toHaveCount(0);
     await expect(page.locator('.pipeline li')).toHaveCount(6);
+    await expect(page.getByRole('heading', { name: 'Update, 29 Dec 2026: off-topic refusal' })).toBeVisible();
+    await expect(page.locator('.update-section')).toContainText(
+      'The local tool now refuses when the best keyword-match (BM25) score across the corpus is below 11.0, and shows this message:'
+    );
+    await expect(page.locator('.update-section blockquote')).toHaveText(
+      "I can only answer questions about India's Digital Personal Data Protection Act 2023 and DPDP Rules 2025. Try rephrasing with words like consent, data fiduciary, personal data breach or Data Protection Board."
+    );
+    await expect(page.locator('.update-section')).toContainText(
+      'Official local run, 29 Dec 2026, ₹0: it refused all 10 off-topic test questions (pizza, cricket, weather, coding, stock tips, the EU GDPR, US HIPAA, the California Consumer Privacy Act, Brazil\'s LGPD and a prompt-injection attempt). It wrongly refused 5 of 40 real DPDP questions: none of the 20 development or 10 held-out questions, and 5 of the 10 everyday rewordings.'
+    );
+    await expect(page.locator('.update-section')).toContainText(
+      'Limits: the cutoff was tuned and tested on the same 50 questions, so results on new questions may be worse. The 5 refused everyday rewordings are logged as the next fix. This page is a write-up of the local tool and does not run queries.'
+    );
+    await expect(page.getByRole('link', { name: 'Postmortem #001' })).toHaveAttribute(
+      'href',
+      '/tools/dpdp-act-qa/postmortem-001/'
+    );
 
     const visibleText = await page.locator('#dpdp-rag').innerText();
     expect(visibleText.includes('\u2014'), 'em dash in visible copy').toBeFalsy();
@@ -137,12 +160,16 @@ test.describe('DPDP Act Q&A Build 02', () => {
     expect(domCounts!.table, 'table count').toBe(mdCounts.table);
 
     await saveShot(page, 'dpdp-act-qa-1280');
+    await page.locator('.update-section').scrollIntoViewIfNeeded();
+    await saveShot(page, 'dpdp-act-qa-update-1280', { keepScroll: true });
     await assertNoOverflow(page);
     await assertNoHiddenAfterScroll(page);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(ROUTE, { waitUntil: 'networkidle' });
     await saveShot(page, 'dpdp-act-qa-390');
+    await page.locator('.update-section').scrollIntoViewIfNeeded();
+    await saveShot(page, 'dpdp-act-qa-update-390', { keepScroll: true });
     await assertNoOverflow(page);
     await assertNoHiddenAfterScroll(page);
   });
