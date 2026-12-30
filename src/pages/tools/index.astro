@@ -81,9 +81,10 @@ const description =
 
 <style>
   .tools {
-    max-width: var(--content-width);
+    width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max));
+    max-width: none;
     margin: 0 auto;
-    padding: var(--space-xl) var(--content-padding) var(--space-2xl);
+    padding: var(--space-xl) 0 var(--space-2xl);
   }
 
   .tools-kicker {
@@ -99,17 +100,18 @@ const description =
     color: var(--color-text-secondary);
     font-size: 1.25rem;
     line-height: 1.4;
-    max-width: 42rem;
+    max-width: 70ch;
   }
 
   .tool-list {
-    max-width: 42rem;
+    display: grid;
+    grid-template-columns: 1fr;
     border-top: 1px solid var(--color-border);
   }
 
   .tool-link {
     display: block;
-    max-width: 42rem;
+    max-width: none;
     padding: var(--space-lg) 0;
     border-bottom: 1px solid var(--color-border);
     text-decoration: none;
@@ -139,5 +141,12 @@ const description =
     color: var(--color-text-secondary);
     font-size: 1.05rem;
     line-height: 1.55;
+  }
+
+  @media (min-width: 900px) {
+    .tool-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-xl);
+    }
   }
 </style>

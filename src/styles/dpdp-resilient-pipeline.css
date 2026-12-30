@@ -28,9 +28,10 @@
 }
 
 .dpdp-pipeline .wrap {
-  max-width: min(760px, 100%);
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max));
+  max-width: none;
   margin: 0 auto;
-  padding: 28px 24px 64px;
+  padding: 28px 0 64px;
 }
 
 .dpdp-pipeline .back-link {
@@ -307,7 +308,7 @@
 
 @media (max-width: 560px) {
   .dpdp-pipeline .wrap {
-    padding: 22px 18px 48px;
+    padding: 22px 0 48px;
   }
 
   .dpdp-pipeline .pipeline-title {
@@ -331,17 +332,12 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1099px) {
-  .dpdp-pipeline .wrap {
-    max-width: 920px;
-  }
-}
-
 @media (min-width: 1100px) {
   .dpdp-pipeline .wrap {
-    max-width: var(--content-width);
-    padding-left: var(--content-padding);
-    padding-right: var(--content-padding);
+    width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max));
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
     display: flex;
     flex-direction: column;
     align-items: center;

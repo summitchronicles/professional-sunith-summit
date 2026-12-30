@@ -41,17 +41,18 @@ const formatDate = (date: Date) =>
 
 <style>
   .essay {
-    max-width: var(--content-width);
+    width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max));
+    max-width: none;
     margin: 0 auto;
-    padding: 0 var(--content-padding) var(--space-2xl);
+    padding: 0 0 var(--space-2xl);
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
   }
 
   .essay-rail {
     width: 100%;
-    max-width: 42rem;
+    max-width: none;
   }
 
   .essay-header {
@@ -66,7 +67,7 @@ const formatDate = (date: Date) =>
   .essay-row {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
+    justify-content: space-between;
     align-items: baseline;
     gap: 0.65rem 0.85rem;
     padding: var(--space-lg) 0;
@@ -90,7 +91,7 @@ const formatDate = (date: Date) =>
     margin-bottom: var(--space-lg);
     padding-top: 1rem;
     color: var(--color-text-secondary);
-    max-width: 48ch;
+    max-width: 62ch;
   }
 
   @media (max-width: 760px) {

@@ -167,7 +167,7 @@ test.describe('responsive layout', () => {
     });
 
     expect(widths.sectionWidth, 'homepage section should use most of 1440px').toBeGreaterThan(1200);
-    expect(widths.content.trim()).toBe('84rem');
+    expect(widths.content.trim()).toBe('90rem');
   });
 
   test('calculator step 1 uses multi-column scenario cards on desktop', async ({ page }) => {

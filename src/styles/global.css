@@ -48,6 +48,15 @@ h2 {
   font-weight: 400;
 }
 
+/* Shared page shell: header, footer, and main content share these edges. */
+.page-shell {
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max));
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
 .prose {
   max-width: var(--measure);
 }

@@ -50,9 +50,10 @@ const published = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric'
 <style>
   /* Wide shell under site chrome; reading column matches main's measure+padding box. */
   .essay {
-    max-width: var(--content-width);
+    width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max));
+    max-width: none;
     margin: 0 auto;
-    padding: 0 var(--content-padding) var(--space-2xl);
+    padding: 0 0 var(--space-2xl);
     display: flex;
     flex-direction: column;
     align-items: center;
