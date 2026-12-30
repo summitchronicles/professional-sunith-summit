@@ -35,9 +35,10 @@
 }
 
 .roi-calc .wrap {
-  max-width: min(760px, 100%);
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max));
+  max-width: none;
   margin: 0 auto;
-  padding: 28px 24px 64px;
+  padding: 28px 0 64px;
 }
 
 .roi-calc .kicker {
@@ -949,7 +950,7 @@
 
 @media (max-width: 560px) {
   .roi-calc .wrap {
-    padding: 22px 18px 48px;
+    padding: 22px 0 48px;
   }
 
   .roi-calc .roi-title {
@@ -1055,10 +1056,6 @@
 /* Desktop / widescreen: widen shell and use multi-column scenario cards.
    Placed after base .scn rules so display:grid wins the cascade. */
 @media (min-width: 768px) and (max-width: 1099px) {
-  .roi-calc .wrap {
-    max-width: 920px;
-  }
-
   .roi-calc .scn {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1073,9 +1070,10 @@
 @media (min-width: 1100px) {
   /* Wide shell; every step shares one centred column (title, stepper, panels). */
   .roi-calc .wrap {
-    max-width: var(--content-width);
-    padding-left: var(--content-padding);
-    padding-right: var(--content-padding);
+    width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max));
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
     display: flex;
     flex-direction: column;
     align-items: center;

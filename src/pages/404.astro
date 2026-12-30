@@ -17,8 +17,9 @@ import BaseLayout from '../components/layout/BaseLayout.astro';
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: var(--space-xl) var(--content-padding);
-    max-width: var(--content-width);
+    padding: var(--space-xl) 0;
+    width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max));
+    max-width: none;
     margin: 0 auto;
   }
 
