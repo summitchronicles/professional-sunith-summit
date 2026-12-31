@@ -1,6 +1,6 @@
 # Postmortem #001: The DPDP Act Q&A tool answered off-topic questions
 
-Date: 29 Dec 2026 (IST). Status: fix shipped 29 Dec 2026. Next update: 31 Dec 2026.
+Date: 29 Dec 2026 (IST). Status: fix shipped 29 Dec 2026. Updated 31 Dec 2026. Next update: 7 Jan 2027.
 
 This is a blameless review of the process and the system.
 
@@ -43,6 +43,12 @@ Honest limits: the cutoff was tuned and tested on the same 50 questions, so resu
 
 Sunith Kumar K, committed for 30 Dec 2026. Shipped 29 Dec 2026.
 
+## Update, 31 Dec 2026
+
+The false-refusal rate is unchanged. The local tool still wrongly refuses 5 of 40 real DPDP questions (12.5%), and all 5 are everyday rewordings. No new evaluation run or code change has happened since the official run on 29 Dec 2026, and work on the 5 rewordings has not started. Off-topic refusals are unchanged at 10 of 10.
+
+The fix for the 5 refused rewordings is now committed for 7 Jan 2027. It will be checked against questions that were not used to set the cutoff, so the result is not tuned on its own test.
+
 ## Next update
 
-31 Dec 2026: the false-refusal rate and progress on the 5 refused everyday rewordings.
+7 Jan 2027: the fix for the 5 refused everyday rewordings and the false-refusal rate after it, measured on new questions.
