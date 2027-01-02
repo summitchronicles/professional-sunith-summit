@@ -1,0 +1,327 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import '../../styles/ai-retry-simulator.css';
+
+const title = 'AI Cost-and-Retry Simulator';
+const description =
+  'Local AI cost-and-retry simulator on EXAMPLE numbers. Across 5 approved scenarios, 5/5 PASS in 76.7 ms at ₹0 API cost. Build 09 by Sunith Kumar Kokku.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="retry-sim" id="retry-sim">
+    <div class="wrap">
+      <a class="back-link" href="/tools/">&larr; Tools</a>
+      <div class="topbar">
+        <p class="kicker">Build 09 · Reliable systems</p>
+        <span class="tag">LOCAL SIMULATOR</span>
+      </div>
+
+      <header>
+        <h1 class="sim-title">AI Cost-and-Retry Simulator</h1>
+        <p class="sub">
+          A short outage on a shared AI key can last much longer if every app retries at the same
+          moment.
+        </p>
+      </header>
+
+      <p class="status">
+        Status: 100% local Python standard library simulator, ₹0 API cost, no external calls. Every
+        number on this page is an EXAMPLE value, not a measurement and not a real provider limit or
+        price. Teaching assumption: every 20 rejected (HTTP 429) attempts in one second remove 1
+        capacity slot from the next second only; this is a teaching assumption, not a claim about any
+        provider. Official verified final run:
+        <code>20270102-193038_simulator_official.json</code> (2 Jan 2027, 7:30 PM IST), 5/5 scenarios
+        PASS, 5/5 comparison checks, 6/6 sanity checks, 76.7 ms, ₹0 API cost.
+      </p>
+      <p class="idea">
+        The one idea: A short AI provider outage on a shared key with a per-second call limit can turn
+        into a longer outage, and retries have a rupee cost. This local simulator shows that path with
+        EXAMPLE numbers. Live and batch lanes are discussed on
+        <a href="/tools/dpdp-resilient-pipeline/">Build 05</a>.
+      </p>
+
+      <div class="build-body">
+        <h2>In my own words</h2>
+        <p>
+          I built a small simulator to see how apps sharing one AI key recover after a 10-second outage (EXAMPLE numbers). Best case: 800 failed calls ÷ 20 spare calls a second = 40 seconds. When every app retries on the same 2-second timer, recovery takes 122 seconds. Random wait times spread the calls out, so the shared capacity doesn't get eaten up, and recovery drops to 54 seconds. My rule: spread retries out, cap the attempts, and serve live customers first.
+        </p>
+
+        <h2 id="setup">Default EXAMPLE setup</h2>
+        <p class="example-banner">
+          <strong>EXAMPLE values only</strong>
+        </p>
+        <p>
+          Inputs: calls-per-second limit, normal load, outage length, retry style, retry cap, and ₹ per
+          billed call. Outputs: recovery time, failed calls, total attempts, extra ₹ from retries, and
+          cost per answered call.
+        </p>
+        <div class="eval-block">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Input</th>
+                  <th>EXAMPLE value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Input"><span>Calls-per-second limit</span></td>
+                  <td data-label="EXAMPLE value"><span>100 calls/s</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Input"><span>Normal load</span></td>
+                  <td data-label="EXAMPLE value"><span>80 calls/s</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Input"><span>Outage length</span></td>
+                  <td data-label="EXAMPLE value"><span>10 s (800 unanswered calls)</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Input"><span>₹ per billed call</span></td>
+                  <td data-label="EXAMPLE value"><span>₹0.50</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Input"><span>Seed</span></td>
+                  <td data-label="EXAMPLE value"><span>7</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Input"><span>Live share (s05)</span></td>
+                  <td data-label="EXAMPLE value"><span>40 calls/s</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p>Retry style and retry cap change by scenario.</p>
+
+        <h2 id="scenarios">Scenarios (approved 2 Jan 2027)</h2>
+        <ol>
+          <li>
+            <strong>s01:</strong> Ideal central queue, the 40-second baseline.
+          </li>
+          <li>
+            <strong>s02:</strong> Every app retries every 2 seconds, no cap.
+          </li>
+          <li>
+            <strong>s03:</strong> Random delay with exponential backoff (windows 2, 4, 8, 8... s), no
+            cap.
+          </li>
+          <li>
+            <strong>s04:</strong> Random delay with at most 6 attempts per call.
+          </li>
+          <li>
+            <strong>s05:</strong> Live customer calls served before batch calls. Live and batch lanes
+            are covered on <a href="/tools/dpdp-resilient-pipeline/">Build 05</a>.
+          </li>
+        </ol>
+
+        <h2 id="flow">How a call moves through the simulator</h2>
+        <ol class="pipeline">
+          <li>
+            <span class="n">01</span>
+            <span class="t">Outage</span>
+            <span class="d">The provider answers nothing for the EXAMPLE outage. Unanswered calls wait.</span>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <span class="t">Retries</span>
+            <span class="d">Apps send failed calls again, on a fixed timer, with a random delay, or under a retry cap.</span>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <span class="t">Capacity available?</span>
+            <span class="d">Each second the shared key can take the EXAMPLE calls-per-second limit. Spare room is the limit minus normal load.</span>
+          </li>
+          <li>
+            <span class="n">04</span>
+            <span class="t">Answered</span>
+            <span class="d">If a slot is free, the call is answered.</span>
+          </li>
+          <li>
+            <span class="n">05</span>
+            <span class="t">Rejected</span>
+            <span class="d">If no slot is free, the call gets HTTP 429. Every 20 rejected attempts in one second remove 1 capacity slot from the next second only. This is a teaching assumption, not a claim about any provider.</span>
+          </li>
+          <li>
+            <span class="n">06</span>
+            <span class="t">Retry under cap</span>
+            <span class="d">If attempts remain, the call waits and tries again.</span>
+          </li>
+          <li>
+            <span class="n">07</span>
+            <span class="t">Fail at cap</span>
+            <span class="d">If the retry cap is reached, the call is dropped and counted as failed.</span>
+          </li>
+        </ol>
+        <p class="pipeline-note">
+          The flow is outage, then retries, then a capacity check: answered, or rejected and wasting
+          next-second capacity, then retry under the cap, or fail at the cap.
+        </p>
+
+        <h2 id="results">Official verified final run (2 Jan 2027, EXAMPLE)</h2>
+        <p class="example-banner">
+          <strong>EXAMPLE results table</strong>
+        </p>
+        <p class="run-note">
+          Run <code>20270102-193038_simulator_official.json</code> (2 Jan 2027, 7:30 PM IST), 5/5
+          scenarios PASS, 5/5 comparison checks, 6/6 sanity checks, 76.7 ms, ₹0 API cost. Sanity check:
+          s01 = 800 / (100 - 80) = 40 s.
+        </p>
+        <div class="eval-block">
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Recovery</th>
+                  <th>Failed calls</th>
+                  <th>Total attempts</th>
+                  <th>Extra retry cost (rejected attempts billed)</th>
+                  <th>Cost per answered call (billed)</th>
+                  <th>Cost per answered call (not billed)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Scenario"><span>s01 Ideal central queue</span></td>
+                  <td data-label="Recovery"><span>40 s</span></td>
+                  <td data-label="Failed calls"><span>0</span></td>
+                  <td data-label="Total attempts"><span>12,800</span></td>
+                  <td data-label="Extra retry cost (rejected attempts billed)"><span>₹0</span></td>
+                  <td data-label="Cost per answered call (billed)"><span>₹0.53</span></td>
+                  <td data-label="Cost per answered call (not billed)"><span>₹0.50</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Scenario"><span>s02 Fixed 2-second retry, no cap</span></td>
+                  <td data-label="Recovery"><span>122 s</span></td>
+                  <td data-label="Failed calls"><span>0</span></td>
+                  <td data-label="Total attempts"><span>47,761</span></td>
+                  <td data-label="Extra retry cost (rejected attempts billed)"><span>₹17,480.50</span></td>
+                  <td data-label="Cost per answered call (billed)"><span>₹1.99</span></td>
+                  <td data-label="Cost per answered call (not billed)"><span>₹0.50</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Scenario"><span>s03 Random delay with exponential backoff, no cap</span></td>
+                  <td data-label="Recovery"><span>54 s</span></td>
+                  <td data-label="Failed calls"><span>0</span></td>
+                  <td data-label="Total attempts"><span>18,699</span></td>
+                  <td data-label="Extra retry cost (rejected attempts billed)"><span>₹2,949.50</span></td>
+                  <td data-label="Cost per answered call (billed)"><span>₹0.78</span></td>
+                  <td data-label="Cost per answered call (not billed)"><span>₹0.50</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Scenario"><span>s04 Random delay, at most 6 attempts</span></td>
+                  <td data-label="Recovery"><span>26 s</span></td>
+                  <td data-label="Failed calls"><span>477</span></td>
+                  <td data-label="Total attempts"><span>15,692</span></td>
+                  <td data-label="Extra retry cost (rejected attempts billed)"><span>₹1,684.50</span></td>
+                  <td data-label="Cost per answered call (billed)"><span>₹0.68</span></td>
+                  <td data-label="Cost per answered call (not billed)"><span>₹0.50</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Scenario"><span>s05 Live calls before batch calls</span></td>
+                  <td data-label="Recovery"><span>55 s overall; live 13 s</span></td>
+                  <td data-label="Failed calls"><span>0</span></td>
+                  <td data-label="Total attempts"><span>19,210</span></td>
+                  <td data-label="Extra retry cost (rejected attempts billed)"><span>₹3,062.50</span></td>
+                  <td data-label="Cost per answered call (billed)"><span>₹0.80</span></td>
+                  <td data-label="Cost per answered call (not billed)"><span>₹0.50</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p>
+          s04 recovers fastest only because it drops 477 calls; a retry cap shortens recovery by losing
+          calls. s05 priority protects live calls but creates no capacity. Counts and costs cover a
+          common 150-second window from the start of the outage (12,000 answered calls in s01-s03 and
+          s05, 11,523 in s04).
+        </p>
+
+        <h2 id="glossary">Plain-English glossary</h2>
+        <ul>
+          <li>
+            <strong>Rate limit:</strong> the most calls a shared key may send in one second. In the
+            EXAMPLE setup this is 100 calls a second.
+          </li>
+          <li>
+            <strong>HTTP 429:</strong> the "too many requests" reply. The call was not answered because
+            the EXAMPLE limit was already used up for that second.
+          </li>
+          <li>
+            <strong>Retry:</strong> sending the same call again after it failed or was rejected.
+          </li>
+          <li>
+            <strong>Exponential backoff:</strong> waiting longer after each failure. In s03 the wait
+            windows are 2, 4, 8, then 8 seconds again.
+          </li>
+          <li>
+            <strong>Jitter:</strong> a random wait inside the current window, so apps do not all retry
+            at the same instant.
+          </li>
+          <li>
+            <strong>Retry cap:</strong> the most attempts allowed for one call, counting the first try.
+            s04 uses a cap of 6.
+          </li>
+          <li>
+            <strong>Backlog:</strong> unanswered calls still waiting after the outage, including
+            retries.
+          </li>
+          <li>
+            <strong>Live vs batch priority:</strong> live customer calls are served before batch calls.
+            This protects live work. It does not create extra capacity.
+          </li>
+        </ul>
+
+        <h2 id="limits">Key assumptions</h2>
+        <p>
+          These settle the model by stated assumption, not by real provider data.
+        </p>
+        <ul>
+          <li>
+            <strong>1-second steps:</strong> the simulator moves in 1-second ticks.
+          </li>
+          <li>
+            <strong>Outage then full return:</strong> the provider answers nothing during the outage,
+            then returns at full EXAMPLE capacity.
+          </li>
+          <li>
+            <strong>Constant load:</strong> normal load stays at the EXAMPLE 80 calls a second.
+          </li>
+          <li>
+            <strong>Call count, not tokens:</strong> limits are by call count only, not tokens, and
+            every call has the same EXAMPLE price.
+          </li>
+          <li>
+            <strong>429 quota penalty:</strong> every 20 rejected (HTTP 429) attempts in one second
+            remove 1 capacity slot from the next second only. This is a teaching assumption, not a
+            claim about any provider.
+          </li>
+          <li>
+            <strong>Fixed-timer retries:</strong> retries on a fixed timer are counted from each call's
+            own failure.
+          </li>
+          <li>
+            <strong>Jitter:</strong> jitter waits a whole number of seconds chosen uniformly from 1 to
+            the window, with a fixed seed.
+          </li>
+          <li>
+            <strong>Retry cap:</strong> the retry cap counts the first attempt.
+          </li>
+          <li>
+            <strong>Billing of rejected attempts:</strong> whether rejected attempts are billed is an
+            input. These scenarios use billed=true, and the run also records billed=false.
+          </li>
+          <li>
+            <strong>Recovery time:</strong> recovery_s counts seconds after the outage ends.
+          </li>
+        </ul>
+      </div>
+
+      <div class="sim-disclaimer">
+        <span>EXAMPLE NUMBERS ONLY · LOCAL PYTHON SIMULATOR · NOT A REAL PROVIDER LIMIT OR PRICE</span>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

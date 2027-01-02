@@ -18,6 +18,7 @@ const MAIN_ROUTES = [
   '/tools/dpdp-resilient-pipeline/',
   '/tools/ai-governance-gate/',
   '/tools/ai-dev-productivity/',
+  '/tools/ai-retry-simulator/',
   '/thinking/gcc-decision-rights/',
 ];
 

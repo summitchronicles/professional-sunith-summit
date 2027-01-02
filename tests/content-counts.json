@@ -1,7 +1,7 @@
 {
   "/": { "h1": 1, "h2": 5, "h3": 8, "li": 0, "a": 16 },
   "/thinking/": { "h1": 1, "h2": 0, "h3": 0, "li": 4, "a": 11 },
-  "/tools/": { "h1": 1, "h2": 0, "h3": 0, "li": 4, "a": 15 },
+  "/tools/": { "h1": 1, "h2": 0, "h3": 0, "li": 4, "a": 16 },
   "/tools/ai-roi-calculator/": { "h1": 1, "h2": 3, "h3": 0, "li": 11, "a": 8 },
   "/tools/dpdp-act-qa/": { "h1": 1, "h2": 8, "h3": 0, "li": 29, "a": 13 },
   "/tools/dpdp-act-qa/postmortem-001/": { "h1": 1, "h2": 8, "h3": 0, "li": 9, "a": 9 },
@@ -10,6 +10,7 @@
   "/tools/dpdp-resilient-pipeline/": { "h1": 1, "h2": 5, "h3": 0, "li": 23, "a": 11 },
   "/tools/ai-governance-gate/": { "h1": 1, "h2": 6, "h3": 0, "li": 18, "a": 13 },
   "/tools/ai-dev-productivity/": { "h1": 1, "h2": 5, "h3": 0, "li": 19, "a": 9 },
+  "/tools/ai-retry-simulator/": { "h1": 1, "h2": 7, "h3": 0, "li": 34, "a": 11 },
   "/thinking/gcc-decision-rights/": { "h1": 1, "h2": 5, "h3": 0, "li": 21, "a": 22 },
   "/thinking/what-running-a-gcc-takes/": { "h1": 1, "h2": 7, "h3": 0, "li": 11, "a": 43 },
   "/thinking/what-engineering-leadership-must-become-in-an-ai-first-organization/": { "h1": 1, "h2": 0, "h3": 0, "li": 4, "a": 10 },

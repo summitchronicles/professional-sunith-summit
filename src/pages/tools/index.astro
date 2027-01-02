@@ -3,7 +3,7 @@ import BaseLayout from '../../components/layout/BaseLayout.astro';
 
 const title = 'Tools';
 const description =
-  'Practical tools from Sunith Kumar Kokku, including the Build 01 AI ROI calculator, the Build 02 DPDP Act Q&A retrieval build, the Build 03 DPDP eval harness, the Build 04 guarded DPDP tool-using agent, the Build 05 resilient DPDP request pipeline, the Build 06 AI reference architecture and governance gate, and the Build 07 AI Dev-Productivity and Realised-Benefit Tracker.';
+  'Practical tools from Sunith Kumar Kokku, including the Build 01 AI ROI calculator, the Build 02 DPDP Act Q&A retrieval build, the Build 03 DPDP eval harness, the Build 04 guarded DPDP tool-using agent, the Build 05 resilient DPDP request pipeline, the Build 06 AI reference architecture and governance gate, the Build 07 AI Dev-Productivity and Realised-Benefit Tracker, and the Build 09 AI Cost-and-Retry Simulator.';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -14,8 +14,9 @@ const description =
       Small builds for pressure-testing a case, for checking whether a Q&amp;A system finds the right
       source, for testing whether that score holds, for checking whether an agent can act only after
       the checks it cannot talk past, for keeping request processing durable when a crash, duplicate,
-      or retry hits, for checking every safety claim against saved evidence, and for checking whether
-      an AI coding rollout paid back in realised hours.
+      or retry hits, for checking every safety claim against saved evidence, for checking whether an
+      AI coding rollout paid back in realised hours, and for showing how retries after a short AI
+      outage can stretch recovery and raise EXAMPLE cost.
     </p>
 
     <div class="tool-list">
@@ -73,6 +74,14 @@ const description =
         <span class="tool-copy">
           A local tracker that compares a baseline period against an AI-assisted period and returns
           scale, fix the bottleneck, or pause or cut from net realised hours and payback.
+        </span>
+      </a>
+      <a class="tool-link" href="/tools/ai-retry-simulator/">
+        <span class="tool-meta mono">Build 09 · Simulator · LOCAL SIMULATOR</span>
+        <span class="tool-title">AI Cost-and-Retry Simulator</span>
+        <span class="tool-copy">
+          A local simulator that shows how a short AI provider outage on a shared key turns into a
+          longer outage, and what retries cost in EXAMPLE rupees.
         </span>
       </a>
     </div>

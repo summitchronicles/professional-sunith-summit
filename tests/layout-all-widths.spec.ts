@@ -26,6 +26,7 @@ const PAGE_TYPES = [
   '/tools/dpdp-resilient-pipeline/',
   '/tools/ai-governance-gate/',
   '/tools/ai-dev-productivity/',
+  '/tools/ai-retry-simulator/',
   '/work/summit-chronicles/',
   '/gdc-to-gic-checklist/',
   '/404.html',
