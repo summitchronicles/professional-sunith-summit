@@ -228,7 +228,7 @@ test.describe('AI Reference Architecture & Governance Gate Build 06', () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/tools/', { waitUntil: 'networkidle' });
     await expect(page.getByRole('heading', { name: 'Tools' })).toBeVisible();
-    await expect(page.locator('.tool-link')).toHaveCount(7);
+    await expect(page.locator('.tool-link')).toHaveCount(8);
     await expect(page.locator('.tool-link[href="/tools/ai-roi-calculator/"]')).toBeVisible();
     await expect(page.locator('.tool-link[href="/tools/dpdp-act-qa/"]')).toBeVisible();
     await expect(page.locator('.tool-link[href="/tools/dpdp-eval-harness/"]')).toBeVisible();
@@ -261,7 +261,7 @@ test.describe('AI Reference Architecture & Governance Gate Build 06', () => {
     const toolsText = await page.locator('.tools').innerText();
     expect(toolsText.includes('\u2014'), 'em dash on tools index').toBeFalsy();
     expect(toolsText.includes('&mdash;'), 'mdash entity on tools index').toBeFalsy();
-    await expect(page.locator('.tool-link')).toHaveCount(7);
+    await expect(page.locator('.tool-link')).toHaveCount(8);
     await expect(page.locator('.tool-link[href="/tools/ai-roi-calculator/"]')).toBeVisible();
     await expect(page.locator('.tool-link[href="/tools/dpdp-act-qa/"]')).toBeVisible();
     await expect(page.locator('.tool-link[href="/tools/dpdp-eval-harness/"]')).toBeVisible();
